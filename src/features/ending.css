@@ -1,0 +1,396 @@
+.adventure:has(.finale) .vista {
+  inset: 0;
+  transform: none !important;
+}
+.scene-body:has(.finale) {
+  padding: 0;
+  scrollbar-gutter: auto;
+}
+.finale {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(#10255655, transparent 45%, #52280522);
+}
+.night-sky {
+  position: absolute;
+  z-index: 3;
+  inset: 5% 0 auto;
+  margin: auto;
+  width: min(620px, 72%);
+  text-align: center;
+}
+.starlight {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  height: clamp(22px, 5vh, 42px);
+}
+.starlight img {
+  width: min(6%, 36px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 7px #ffe490);
+}
+.wish-letter {
+  background: #fff2cefa;
+  border: 3px solid #955123;
+  border-radius: 26px;
+  box-shadow:
+    0 5px #603313,
+    0 0 24px #ffc35466;
+  padding: clamp(9px, 2vh, 22px);
+  font-size: clamp(15px, 2.2vh, 21px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  max-height: 34dvh;
+  overflow: auto;
+}
+.finale .wish-letter h2 {
+  font-size: clamp(20px, 3.3vh, 36px);
+  line-height: 1.15;
+  margin: 0;
+}
+.wish-letter p {
+  white-space: pre-wrap;
+}
+.fireworks,
+.fireworks div,
+.fireworks i,
+.fireworks b,
+.hearth,
+.hearth i {
+  position: absolute;
+  pointer-events: none;
+}
+.fireworks {
+  inset: 0;
+}
+.fireworks div,
+.fireworks i {
+  width: 1px;
+  height: 1px;
+}
+.fireworks b,
+.hearth i {
+  height: 5px;
+  width: 5px;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+  border-radius: 50%;
+}
+.fire-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+.flame {
+  transform-box: view-box;
+  transform-origin: 49.42% 64%;
+  animation: fire-dance 1.65s ease-in-out infinite;
+}
+@keyframes fire-dance {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  38% {
+    transform: scaleY(1.075) skewX(2deg);
+  }
+  70% {
+    transform: scaleY(0.98) skewX(-1deg);
+  }
+}
+.hearth {
+  position: fixed;
+  left: calc(50% - max(0.58vw, 0.785dvh));
+  top: calc(50% + max(6.1vw, 8.24dvh));
+  translate: -50% -50%;
+  width: max(28vw, 37.66dvh);
+  aspect-ratio: 1;
+  background: radial-gradient(#ffba4655, transparent 67%);
+  color: #fff8a6;
+  mix-blend-mode: screen;
+}
+.gathering {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 49dvh auto 0;
+  width: 98%;
+  padding-bottom: 2dvh;
+}
+.bank {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: flex-end;
+  justify-content: center;
+  width: 37%;
+  gap: clamp(4px, 1vw, 18px);
+  position: relative;
+}
+.camper {
+  width: clamp(82px, 10.5vw, 158px);
+  max-width: 100%;
+  line-height: 1.15;
+}
+.camper:nth-child(2n) {
+  padding-bottom: 3vh;
+}
+.camper b {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 5px 9px;
+  border-radius: 16px;
+  background: #482514ed;
+  color: #fff4ca;
+  border: 2px solid #ecb555;
+  font:
+    600 clamp(13px, 1.2vw, 17px)/1.15 Fredoka,
+    sans-serif;
+}
+.camper .scene-dino.finale-dino {
+  width: 98%;
+  margin: 0;
+}
+@media (max-width: 680px) {
+  .night-sky {
+    top: 7%;
+    width: 92%;
+  }
+  .bank {
+    width: 31%;
+  }
+  .camper {
+    width: 78px;
+  }
+  .camper:nth-child(2n) {
+    padding: 0;
+  }
+  .gathering {
+    margin-top: 46dvh;
+  }
+  .starlight {
+    height: 24px;
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .gathering {
+    margin-top: 44dvh;
+  }
+  .camper {
+    width: 22vh;
+  }
+  .night-sky {
+    top: 1%;
+  }
+  .wish-letter {
+    padding: 6px;
+    max-height: 36dvh;
+  }
+}
+
+.gathering[data-crowd="true"] .camper {
+  width: clamp(62px, 7vw, 115px);
+}
+@media (max-width: 680px) {
+  .gathering[data-crowd="true"] .bank {
+    width: 34%;
+    gap: 4px;
+  }
+  .gathering[data-crowd="true"] .camper {
+    width: calc(50% - 3px);
+  }
+  .gathering[data-crowd="true"] .camper b {
+    padding: 3px 5px;
+    font-size: 12px;
+  }
+  .finale .camper {
+    width: min(78px, 9dvh);
+  }
+}
+@media (max-height: 630px) and (orientation: landscape) {
+  .finale .camper {
+    width: min(8.2vw, 16vh);
+  }
+  .camper:nth-child(2n) {
+    padding-bottom: 1vh;
+  }
+  .starlight {
+    height: 16px;
+  }
+  .night-sky {
+    top: 1%;
+    width: 60%;
+  }
+  .wish-letter {
+    padding: 6px;
+    font-size: 14px;
+  }
+  .camper b {
+    font-size: 12px;
+    padding: 2px 5px;
+  }
+}
+.final-actions {
+  display: flex;
+  gap: 8px;
+  position: fixed;
+  bottom: 1dvh;
+  left: 0;
+  right: 0;
+  justify-content: center;
+  z-index: 9;
+  flex-wrap: wrap;
+}
+.final-actions .game-btn {
+  font-size: clamp(13px, 2vw, 17px);
+  padding: 8px 12px;
+}
+.finale .gathering {
+  margin-top: 44dvh;
+  padding-bottom: 86px;
+}
+.finale .bank {
+  text-align: center;
+}
+.finale .gathering[data-crowd="false"] .camper {
+  width: min(46%, 17vw, 19dvh);
+}
+.finale .bank .camper:only-child {
+  width: min(28vw, 31dvh);
+}
+/* The moving sprite owns the nameplate, including the flying offset. */
+.finale .camper {
+  container-type: inline-size;
+  padding-top: 2.25em;
+}
+.finale .camper .nameplate {
+  position: absolute;
+  display: block;
+  translate: -50% 0;
+  margin: 0;
+  width: max-content;
+  max-width: 100cqw;
+  z-index: 2;
+}
+@media (min-width: 681px) {
+  .finale .gathering:is([data-count="2"], [data-count="3"]) .camper {
+    width: min(26vw, 30dvh);
+  }
+  .finale .gathering[data-count="3"] .bank {
+    align-content: center;
+  }
+  .finale .gathering[data-count="3"] .camper {
+    width: min(46%, 17vw, 24dvh);
+  }
+}
+.forest-light {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: max(100vw, 134.62dvh);
+  aspect-ratio: 420/312;
+  pointer-events: none;
+}
+.forest-light i {
+  position: absolute;
+  width: 10%;
+  height: 17%;
+  border-radius: 50%;
+  background: radial-gradient(#ffcb6588, transparent 66%);
+  top: 16%;
+  left: 9%;
+  animation: lantern 3.6s infinite alternate ease-in-out;
+}
+.forest-light i:nth-child(2) {
+  left: 84%;
+  top: 22%;
+  animation-delay: -2s;
+}
+.forest-light i:nth-child(3) {
+  left: 60%;
+  top: 36%;
+  width: 11%;
+  background: repeating-linear-gradient(
+    168deg,
+    transparent 0 12px,
+    #c9f6ff40 16px,
+    transparent 25px
+  );
+  mask-image: radial-gradient(black, transparent 70%);
+  animation: flow 2.6s linear infinite;
+}
+.forest-light i:nth-child(4) {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: url("/assets/environments/late-environments/campfire.png")
+    center/cover;
+  mask-image:
+    radial-gradient(ellipse 26% 12% at 18% 0, black 55%, transparent),
+    radial-gradient(ellipse 16% 9% at 96% 0, black 45%, transparent);
+  transform-origin: top center;
+  animation: canopy 8s ease-in-out infinite alternate;
+}
+.forest-light b {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff7b5;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px #ffe469;
+  animation: lantern 4s ease-in-out infinite alternate;
+}
+@keyframes flow {
+  to {
+    background-position: 0 51px;
+  }
+}
+@keyframes lantern {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 0.95;
+    transform: translate(8px, -10px) rotate(4deg);
+  }
+}
+@media (max-width: 680px) {
+  .finale .gathering[data-crowd="false"] .camper {
+    width: min(100%, 10dvh);
+  }
+  .finale .gathering:is([data-count="2"], [data-count="3"]) .camper,
+  .finale .gathering[data-crowd="false"] .camper:only-child {
+    width: 100%;
+  }
+  .finale .camper b {
+    font-size: 12px;
+    padding: 2px 6px;
+  }
+  .finale .bank {
+    width: 35%;
+  }
+  .finale .gathering {
+    gap: 4px;
+  }
+  .final-actions {
+    background: #251d1699;
+  }
+}
+
+@keyframes canopy {
+  to {
+    transform: skewX(1deg) scaleY(1.024);
+  }
+}

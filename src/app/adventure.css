@@ -1,0 +1,1411 @@
+.adventure {
+  height: 100dvh;
+  color: #49220f;
+  isolation: isolate;
+  background: #92d3ec;
+}
+.adventure .vista {
+  position: absolute;
+  inset: -1% -2%;
+  z-index: -1;
+  pointer-events: none;
+}
+.vista > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.scene-body {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: clamp(68px, 6vh, 90px) 16px 8vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.scene-body > * {
+  flex-shrink: 0;
+}
+.scene-body [role="alert"],
+.scene-body > [role="status"] {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  padding: 8px 14px;
+  background: #fff2c9;
+  border: 3px solid #b3421d;
+  border-radius: 20px;
+}
+.adventure .controls {
+  z-index: 20;
+}
+.parchment,
+.toolbar,
+.journey {
+  border: 5px solid #ffebbc;
+  outline: 3px solid #924925;
+  border-radius: 38px;
+  background: #ffdfad;
+  box-shadow:
+    inset 0 -7px #ebb278,
+    inset 0 5px #fff7d4,
+    0 10px #743915,
+    0 17px 22px #44240955;
+}
+.parchment {
+  margin-block: auto;
+  position: relative;
+  padding: clamp(16px, 3vw, 36px);
+  width: min(100%, 720px);
+  overflow-wrap: anywhere;
+}
+.adventure h1 {
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: #fff3c2;
+  text-shadow:
+    0 3px #5b230a,
+    0 0 5px #321606;
+  font-size: clamp(1.28rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin: -45px auto 14px;
+  width: min(98%, 480px);
+  padding: 28px 6% 18px;
+  line-height: 1.2;
+}
+.adventure h2 {
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.1;
+  margin: 12px auto 6px;
+  font-weight: 700;
+}
+.adventure h3 {
+  font-size: 1.16rem;
+  font-weight: 700;
+}
+.adventure p {
+  margin: 6px auto;
+  white-space: pre-wrap;
+}
+.adventure .fine,
+.adventure small {
+  font-size: 0.9rem;
+}
+.adventure label,
+.adventure legend {
+  display: block;
+  text-align: left;
+  font-weight: 700;
+  margin: 14px auto 6px;
+  max-width: 100%;
+}
+.adventure
+  :is(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="hidden"],
+      [type="range"]
+    ),
+    textarea,
+    select
+  ) {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-weight: 500;
+  color: #38190c;
+  background: #fff9e6;
+  border: 2px solid #b7723a;
+  border-radius: 15px;
+  padding: 10px 14px;
+  min-height: 46px;
+  margin-top: 5px;
+  box-shadow: inset 0 3px #eed6aa;
+}
+.adventure textarea {
+  resize: vertical;
+}
+.adventure .room-code {
+  text-align: center;
+  letter-spacing: 0.35em;
+  font-size: 1.65rem !important;
+}
+.adventure label.choice {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin: 4px auto;
+}
+.adventure input[type="checkbox"] {
+  height: 23px;
+  width: 23px;
+  accent-color: #497516;
+  flex-shrink: 0;
+}
+.adventure :focus-visible {
+  outline: 3px solid #104670;
+  outline-offset: 3px;
+}
+.game-btn,
+.adventure summary {
+  font-weight: 700;
+  min-height: 44px;
+  padding: 8px 16px;
+  line-height: 1.18;
+  cursor: pointer;
+  margin: 6px 4px 9px;
+  border-radius: 22px;
+  background: #ffbf35;
+  border: 2px solid #ffec95;
+  box-shadow:
+    inset 0 3px #ffe482,
+    inset 0 -4px #e5871d,
+    0 3px #9d4918,
+    0 5px 6px #6c331433;
+  transition: transform 0.16s ease;
+}
+.game-btn.green,
+.game-btn[aria-pressed="true"] {
+  color: #fffbea;
+  background: #538623;
+  border-color: #fff6c8;
+  box-shadow:
+    inset 0 3px #aacf43,
+    inset 0 -4px #397028,
+    0 3px #59370f;
+  text-shadow: 0 1px #293711;
+}
+.game-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+.game-btn:active {
+  transform: translateY(2px);
+}
+.stone,
+.adventure form fieldset {
+  min-width: 0;
+  background: #fff1ce;
+  box-shadow:
+    0 3px #cb9057,
+    inset 0 3px #fff9e6;
+  border: 2px solid #edbf80;
+  border-radius: 22px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.adventure fieldset fieldset {
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 12px;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  max-width: min(680px, calc(100% - 180px));
+  font-variant-numeric: tabular-nums;
+}
+.selection,
+.topics,
+.party {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-block: 14px;
+}
+.selection .game-btn,
+.topics .game-btn,
+.party > div {
+  display: flex;
+  flex-direction: column;
+  background: #fff4d6;
+  color: #482307;
+  text-shadow: none;
+  text-align: center;
+  align-items: center;
+  border-radius: 20px;
+  margin: 0;
+  padding: 8px;
+  min-width: 0;
+  box-shadow:
+    inset 0 3px #fffdf0,
+    0 3px #ce8747;
+  border: 3px solid #efc180;
+}
+.selection .game-btn[aria-pressed="true"] {
+  background: #efffbc;
+  border-color: #608f1a;
+  box-shadow: 0 3px #3c6721;
+}
+.dino,
+.prop {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(120px, 24vw);
+  height: min(122px, 24vw);
+  vertical-align: middle;
+  transform-origin: 50% 95%;
+}
+.selection .dino,
+.party .dino {
+  width: 100%;
+}
+.dino img,
+.prop img,
+.selection img,
+.topics img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px #69280038);
+}
+.selection img {
+  max-height: 110px;
+}
+.topics img,
+.prop {
+  width: 56px;
+  height: 56px;
+}
+.guide,
+.closing {
+  width: min(230px, 46vw);
+  margin: auto;
+}
+.guide {
+  max-height: 25vh;
+  object-fit: contain;
+}
+.circle,
+.story,
+.event,
+.rewards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.story .dino,
+.circle .dino {
+  width: 72px;
+  height: 78px;
+}
+.rewards .prop {
+  width: 38px;
+  height: 38px;
+}
+.stat {
+  display: inline-block;
+  background: #fff4d6;
+  border-radius: 14px;
+  padding: 8px;
+  margin: 4px;
+}
+.weather-2 .event,
+.weather-3 .event,
+.weather-5 .event {
+  background: #c1d5dd;
+  border-radius: 36px;
+}
+.journey {
+  width: min(100%, 990px);
+  margin: auto;
+  overflow: hidden;
+}
+.parchment .journey {
+  box-shadow: none;
+  outline: none;
+  border: 0;
+}
+.island {
+  position: relative;
+}
+.island > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.travel {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  overflow: auto;
+  padding: 16px;
+  background: #2b1f1599;
+}
+.print-journal {
+  display: none;
+}
+@media (max-width: 760px) {
+  .scene-body {
+    padding: 76px 11px 45px;
+    scrollbar-gutter: auto;
+  }
+  .toolbar {
+    position: static;
+    max-width: 100%;
+  }
+  .game-btn {
+    font-size: 0.94rem;
+    padding: 8px 11px;
+  }
+  .parchment {
+    border-radius: 28px;
+    padding: 16px 12px;
+  }
+  .selection,
+  .topics,
+  .party {
+    gap: 5px 4px;
+  }
+  .selection .game-btn,
+  .topics .game-btn,
+  .party > div {
+    font-size: 0.82rem;
+    padding: 5px 2px;
+  }
+  .topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adventure h1 {
+    margin-top: -30px;
+    padding: 24px 8% 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-btn {
+    transition: none;
+    transform: none !important;
+  }
+}
+@media print {
+  #root {
+    display: none;
+  }
+  body {
+    overflow: visible;
+    background: white;
+  }
+  .print-journal {
+    display: block;
+  }
+  .print-journal h1,
+  .print-journal h2 {
+    font-size: 20pt;
+    color: #6a3613;
+    font-weight: 700;
+  }
+  .print-journal h2 {
+    break-after: avoid;
+    font-size: 16pt;
+  }
+  .print-journal p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 12px;
+    border-bottom: 1px solid #b7723a;
+    break-inside: avoid;
+  }
+}
+.weather-0 .event,
+.weather-4 .event {
+  background: #ffea94;
+  border-radius: 38px;
+}
+.weather-3 .event {
+  background: #9383ad;
+}
+.weather-1 .event {
+  background: #b2e6ff;
+  border-radius: 38px;
+}
+
+/* The toolbar has its own row. Only the stage beneath it scrolls. */
+.adventure,
+.camp-picker,
+.camp-select {
+  font-family:
+    Nunito, ui-rounded, "Hiragino Maru Gothic ProN", "Trebuchet MS", system-ui,
+    sans-serif;
+  font-weight: 500;
+}
+.adventure :is(h1, h2, h3, .game-btn, .party strong, summary),
+.camp-picker h2 {
+  font-family: Fredoka, ui-rounded, sans-serif;
+}
+.adventure :is(label, legend) {
+  font-weight: 600;
+}
+.adventure .scene-body:has(> .toolbar) {
+  overflow: hidden;
+  gap: 6px;
+  padding: 10px max(8px, env(safe-area-inset-right)) 0;
+  scrollbar-gutter: auto;
+}
+.scene-body:has(> .toolbar) > .toolbar {
+  position: relative;
+  top: auto;
+  margin: 0 auto 6px;
+  max-width: calc(100% - 280px);
+  padding: 4px 10px;
+  gap: 4px;
+  border-radius: 24px;
+  border-width: 2px;
+}
+.toolbar .game-btn {
+  padding: 6px 10px;
+  font-size: 0.95rem;
+  margin: 1px 0 5px;
+}
+.scene-body > .stage-scroll {
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 30px 6px max(36px, env(safe-area-inset-bottom));
+  scroll-padding: 28px;
+}
+.stage-scroll > * {
+  flex-shrink: 0;
+  min-width: 0;
+}
+.scene-body:has(> .toolbar) > [role="alert"],
+.scene-body:has(> .toolbar) > [role="status"] {
+  position: static;
+  max-width: calc(100% - 220px);
+  max-height: 18dvh;
+  overflow: auto;
+}
+.adventure h1 {
+  margin-top: -28px;
+  overflow-wrap: anywhere;
+}
+.adventure .fine,
+.presence {
+  line-height: 1.45;
+}
+.party strong {
+  font-size: 1.12rem;
+}
+.presence {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.83rem;
+  color: #61402a;
+}
+.presence svg {
+  flex: none;
+  color: #4e701f;
+}
+.party .dino {
+  width: 85%;
+}
+.progress-list {
+  list-style: none;
+  text-align: left;
+}
+.progress-list li {
+  padding: 7px;
+  border-bottom: 1px solid #d49b5d;
+}
+.progress-list b,
+.stat {
+  font-size: 0.9rem;
+  color: #4e5b1d;
+}
+.camp-select,
+.camp-picker button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+  border: 2px solid #b7723a;
+  border-radius: 15px;
+  background: #fff8e2;
+  color: #40200b;
+  padding: 9px 12px;
+  box-shadow: inset 0 3px #efd39f;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.camp-select svg {
+  flex: none;
+}
+.camp-picker {
+  max-height: 80dvh;
+  overflow: auto;
+}
+.camp-picker [aria-selected="true"] {
+  background: #e6f3b4;
+  border-color: #477025;
+}
+.camp-picker :focus-visible,
+.camp-select:focus-visible {
+  outline: 3px solid #164166;
+  outline-offset: 1px;
+}
+.adventure .game-btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+.adventure :is(input[type="radio"], input[type="checkbox"]) {
+  width: 21px;
+  height: 21px;
+  accent-color: #4c711d;
+  flex-shrink: 0;
+}
+.adventure .rating {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.adventure .rating label {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.rating input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.rating span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  background: #fff9e6;
+  border: 2px solid #b7723a;
+  border-radius: 16px;
+  box-shadow: 0 3px #bc783d;
+}
+.rating input:checked + span {
+  color: white;
+  background: #486d1a;
+  border-color: #3a5914;
+}
+.rating input:focus-visible + span {
+  outline: 3px solid #164166;
+  outline-offset: 2px;
+}
+.visibility img {
+  height: 38px;
+  width: 38px;
+  object-fit: contain;
+}
+.adventure dialog {
+  max-height: 85dvh;
+  overflow: auto;
+}
+.adventure .topics:has(> :only-child) {
+  grid-template-columns: minmax(0, 290px);
+  justify-content: center;
+}
+.selection .weather-icon,
+.topics .deadline-icon {
+  display: block;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  border-radius: 30%;
+  width: min(100%, 98px);
+  aspect-ratio: 1.45;
+}
+.selection .weather-icon img,
+.topics .deadline-icon img {
+  position: absolute;
+  filter: none;
+  max-height: none;
+  height: auto;
+  object-fit: initial;
+  max-width: none;
+  width: 121%;
+  left: -10%;
+  top: -5%;
+}
+.topics .deadline-icon {
+  width: 56px;
+  aspect-ratio: 1;
+}
+.topics .deadline-icon img {
+  width: 365%;
+  left: -25%;
+  top: -4%;
+}
+.chapter .event {
+  padding: 10px;
+}
+.chapter:has(.crossing) .topics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.crossing {
+  position: relative;
+  margin: 12px auto;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  max-width: 520px;
+}
+.crossing > img,
+.near-post img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.walker {
+  position: absolute;
+  width: 19%;
+  transform: translate(-50%, -99%);
+  z-index: 1;
+}
+.walker .dino,
+.traveler .dino {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  display: block;
+}
+.walker .dino img,
+.traveler .dino img {
+  object-position: bottom;
+}
+.near-post {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  clip-path: polygon(52% 57%, 57% 57%, 57.8% 75%, 52% 75%);
+}
+.stage-scroll:has(> .journey) {
+  padding: 6px 0 14px;
+  justify-content: safe center;
+}
+.journey,
+.travel .journey {
+  width: min(100%, max(500px, calc((100dvh - 174px) * 1.777)));
+  box-shadow: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  overflow: visible;
+  border-radius: 0;
+  text-align: center;
+}
+.island {
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 5px 10px #46271944;
+  container-type: inline-size;
+}
+.sky-patch {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: radial-gradient(
+    ellipse 11% 10% at 94% 4%,
+    black 72%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+.sky-patch img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 47%;
+  top: 0;
+  object-fit: cover;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 2.6%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: #633418;
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff1b3;
+}
+.pin svg {
+  width: 78%;
+  height: 78%;
+  stroke-width: 3;
+}
+.pin.Active {
+  background: #be4210;
+}
+.pin.Finished,
+.pin.Journal {
+  background: #41630b;
+}
+.traveler {
+  position: absolute;
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+.travel {
+  z-index: 40;
+}
+@media (max-width: 1000px) {
+  .scene-body:has(> .toolbar) > .toolbar {
+    max-width: calc(100% - 126px);
+    margin-left: 0;
+  }
+}
+@media (max-width: 720px) {
+  .adventure .scene-body:has(> .toolbar) {
+    padding-top: max(64px, env(safe-area-inset-top));
+  }
+  .scene-body:has(> .toolbar) > .toolbar {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .toolbar .game-btn {
+    font-size: 0.85rem;
+    padding: 4px 8px;
+    min-height: 40px;
+  }
+  .scene-body:has(> .toolbar) > [role="alert"],
+  .scene-body:has(> .toolbar) > [role="status"] {
+    max-width: 100%;
+  }
+  .adventure h1 {
+    margin-top: -20px;
+  }
+  .adventure .selection .game-btn {
+    font-size: 0.78rem;
+  }
+  .presence {
+    font-size: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .journey {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .journey .island {
+    width: max(100%, 640px);
+    border-radius: 14px;
+  }
+  .journey > .game-btn {
+    position: sticky;
+    left: 8px;
+  }
+}
+@media (max-height: 500px) {
+  .scene-body:has(> .toolbar) > .toolbar {
+    max-height: 30dvh;
+    overflow: auto;
+  }
+  .adventure .scene-body:has(> .toolbar) {
+    gap: 2px;
+  }
+}
+
+/* Phase M. Each square denotes a ground anchor, not the sprite's aspect ratio. */
+.scene-dino {
+  display: inline-block;
+  position: relative;
+  aspect-ratio: 1;
+  vertical-align: bottom;
+  flex: none;
+  width: 100%;
+  overflow: visible;
+}
+.scene-dino.lobby {
+  width: 85%;
+  max-width: 132px;
+  margin-bottom: 6px;
+}
+.scene-dino.campfire {
+  width: clamp(48px, 15vw, 88px);
+  margin-bottom: 6px;
+}
+.scene-dino .dino-art {
+  display: block;
+  position: absolute;
+}
+.scene-dino .dino-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.face-back {
+  transform: scaleX(-1);
+}
+.foot-shadow {
+  position: absolute;
+  left: 20%;
+  width: 60%;
+  height: 10%;
+  bottom: -3%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #40210d61, transparent 74%);
+}
+.scene-dino[data-species="ptero"] .foot-shadow {
+  opacity: 0.58;
+}
+
+.traveler,
+.walker {
+  line-height: 0;
+}
+.travel {
+  align-items: safe center;
+  justify-content: center;
+  background: #352510ac;
+}
+.travel .journey {
+  margin: auto;
+}
+.travel .island {
+  width: max(100%, min(640px, 150vw));
+}
+/* Keep the moving anchor in the scrollable viewport on narrow screens. */
+.travel .journey {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.secret {
+  position: relative;
+}
+.secret input {
+  width: 100%;
+  padding-right: 3rem;
+}
+.secret button,
+.camp-picker .picker-header button,
+.camp-notice button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  color: #593013;
+  background: #ffe092;
+  padding: 0;
+  margin: 0;
+  font-size: 23px;
+}
+.secret button {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.camp-picker .picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.camp-picker .picker-header h2 {
+  margin: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.finish {
+  margin: 0.5rem auto;
+}
+.notices .camp-notice {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 40px;
+  align-items: start;
+  gap: 8px;
+  background: #fff3cf;
+  border: 3px solid #925729;
+  box-shadow:
+    0 4px #663516,
+    0 9px 16px #39190033;
+  border-radius: 20px;
+  text-align: left;
+  padding: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  color: #502909;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+  line-height: 1.35;
+  pointer-events: none;
+  position: relative;
+}
+.camp-notice img {
+  width: 100%;
+}
+.notices .camp-notice button {
+  position: static;
+  pointer-events: auto;
+}
+.camp-notice span:last-child {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #589333;
+  transform-origin: left;
+}
+.forecast {
+  isolation: isolate;
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+  width: min(100%, 430px);
+  aspect-ratio: 2.5;
+  margin: 8px auto;
+  border-radius: 24px;
+  border: 3px solid #ac7339;
+  background: #fcedb4;
+}
+.forecast.compact {
+  width: min(100%, 240px);
+}
+.forecast .horizon,
+.forecast .atmosphere {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sky0 .atmosphere {
+  background: repeating-conic-gradient(
+    from 12deg at 24% 22%,
+    #ffeb8180 0deg 9deg,
+    transparent 9deg 24deg
+  );
+}
+.sky1 .atmosphere,
+.sky5 .atmosphere {
+  background: #e4f4faab;
+}
+.sky2 .atmosphere {
+  background: #486387aa;
+}
+.sky3 .atmosphere {
+  background: radial-gradient(at top, #efeefa, #242d52 64%);
+}
+.sky4 .atmosphere {
+  background: linear-gradient(#ffb8d2aa, #fff2ae66);
+}
+.forecast .sky-art,
+.forecast .cloudbank,
+.forecast-dino {
+  position: absolute;
+  width: 36%;
+  height: 90%;
+  left: 6%;
+  top: 2%;
+}
+.forecast-dino {
+  left: 53%;
+  top: 10%;
+}
+.forecast .cloudbank {
+  height: 40%;
+  opacity: 0.72;
+}
+.sky5 .cloudbank {
+  filter: blur(7px);
+  width: 68%;
+}
+.forecast .dino,
+.forecast div img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+.forecast i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fffad4;
+  box-shadow: 0 0 6px white;
+}
+.sky2 i,
+.sky3 i {
+  width: 2px;
+  height: 10%;
+  background: #daefff;
+}
+.answers,
+.results {
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.answers {
+  margin: 0.6rem 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.answers div {
+  margin-block: 0.5rem;
+}
+.answers dt {
+  color: #794119;
+  font-weight: 700;
+  font-size: 0.9em;
+}
+.answers dd {
+  margin: 0;
+}
+.results details,
+.results article,
+.note-box,
+.live-controls {
+  padding: 12px 16px;
+  background: #fff8df;
+  border: 2px solid #dbaf70;
+  border-radius: 16px;
+  margin-block: 10px;
+}
+.results article.speaking {
+  border-color: #488539;
+  background: #f5ffdf;
+}
+.results summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+.results summary img,
+.results strong img {
+  display: inline-block;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 0.6rem;
+}
+.climate {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 10px;
+  text-align: center;
+}
+
+.sky0 .atmosphere {
+  background-size: 115% 105%;
+}
+.forecast.sky3 .cloudbank {
+  filter: brightness(0.55);
+}
+
+.camp-picker .picker-header button {
+  flex: 0 0 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  box-shadow: none;
+  transform: none;
+}
+.camp-picker .picker-header button svg {
+  display: block;
+  margin: 0;
+}
+.camp-picker [role="listbox"] {
+  overflow: auto;
+  max-height: 56dvh;
+  padding: 4px;
+}
+.response-card,
+.results .response-card,
+.workspace .work .results article.response-card {
+  padding: 14px 18px;
+  color: #4c280f;
+  background: linear-gradient(#fff8de, #ffefc6);
+  border: 2px solid #c78c48;
+  box-shadow: 0 3px #b1753780;
+  border-radius: 19px;
+  margin: 14px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.response-heading,
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.response-heading {
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #d9b178;
+}
+.response-heading > img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.response-card .response-heading h3 {
+  margin: 0;
+  line-height: 1.2;
+  font-size: 1.18rem;
+  text-align: left;
+}
+.byline {
+  font-size: 0.95rem;
+  gap: 0.3rem;
+}
+.byline img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.response-heading button {
+  margin-left: auto;
+  background: #ffe29b;
+  border: 1px solid #b9813c;
+  border-radius: 50%;
+  flex: 0 0 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.response-card .answers dd {
+  white-space: pre-wrap;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.response-card .answers dt {
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.response-card .answers div {
+  margin-block: 9px;
+}
+.weather-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 1rem 0;
+  text-align: center;
+}
+.weather-counts > div {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  line-height: 1.25;
+  border-radius: 17px;
+  padding: 10px 3px;
+  background: #fff4cf;
+  border: 2px solid #e5b86e;
+}
+.weather-counts img {
+  width: 62px;
+  height: 50px;
+  object-fit: contain;
+}
+.weather-counts span {
+  font-size: 0.9rem;
+}
+.finish {
+  padding-block: 0.5rem max(14px, env(safe-area-inset-bottom));
+}
+@media (max-width: 480px) {
+  .weather-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .response-card,
+  .results .response-card {
+    padding: 12px;
+  }
+  .results details {
+    padding: 8px;
+  }
+}
+.hint-wrap {
+  position: relative;
+  min-width: 0;
+  display: grid;
+}
+.hint-wrap > .game-btn {
+  width: 100%;
+}
+.hint-wrap button.hint {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: #633710;
+  display: grid;
+  place-items: center;
+  cursor: help;
+  z-index: 2;
+  border-radius: 50%;
+}
+.hint-wrap button.hint svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #fff2c6;
+  box-shadow: 0 1px 2px #78431844;
+}
+.camp-tip {
+  position: fixed;
+  z-index: 9999;
+  background: #fff4d4;
+  color: #48260a;
+  border: 2px solid #92511f;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px #321b0d42;
+  padding: 10px;
+  width: min(266px, 94vw);
+  font: 600 14px/1.4 system-ui;
+  text-align: left;
+}
+dialog button[aria-label="Close"],
+.camp-picker .picker-header button[aria-label="Close"] {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  margin: 0;
+  padding: 0;
+  transform: none;
+  line-height: 0;
+}
+dialog button[aria-label="Close"] svg {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  transform: none;
+}
+.workspace details .bulk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+  justify-content: start;
+  width: 100%;
+}
+.workspace .bulk button {
+  width: min(165px, 100%);
+  min-height: 40px;
+}
+.audio-review {
+  height: 100dvh;
+  overflow: auto;
+  padding: 3vw;
+  background: #fff2cf;
+  color: #492810;
+  font:
+    500 17px/1.6 Fredoka,
+    sans-serif;
+}
+.audio-review header {
+  position: sticky;
+  top: 0;
+  background: #fff2cf;
+  border-bottom: 3px solid #935428;
+}
+.audio-review button {
+  background: #ffd369;
+  border: 2px solid #925119;
+  border-radius: 14px;
+  padding: 6px 14px;
+  margin: 4px;
+  cursor: pointer;
+}
+.audio-review h2,
+.audio-review h1 {
+  font-weight: 700;
+  font-size: 1.4em;
+}
+.report-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 14px;
+}
+.end-prompt input[type="number"] {
+  width: 6em;
+  height: 44px;
+  padding: 4px 10px;
+  background: #fff9e1;
+  border-radius: 14px;
+}
+.end-prompt .camp-select {
+  width: 100%;
+}
+.adventure .topics .hint-wrap > .game-btn,
+.adventure .selection .hint-wrap > .game-btn {
+  padding-inline: 6px;
+  padding-block: 28px 0;
+  overflow-wrap: anywhere;
+  min-height: 106px;
+}
+.hint-wrap button.hint:focus-visible {
+  outline: 3px solid #174a73;
+  outline-offset: 1px;
+}
+@media (pointer: coarse) {
+  .hint-wrap button.hint {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.adventure .topics .hint-wrap:not(:has(.hint)) > .game-btn {
+  padding-block: 14px;
+}

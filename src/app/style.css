@@ -1,0 +1,204 @@
+@import "tailwindcss" source("../");
+body {
+  font:
+    500 16px Fredoka,
+    sans-serif;
+  color: #401e0c;
+  background: #a0dfff;
+}
+main {
+  position: relative;
+  overflow: hidden;
+  width: 100vw;
+  height: 100dvh;
+  isolation: isolate;
+}
+.piece {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+.piece img,
+.pose,
+.eyelid,
+.flow {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.pose {
+  position: relative;
+  transform-origin: 50% 95%;
+}
+.eyelid,
+.flow {
+  position: absolute;
+  inset: 0;
+}
+.eyelid {
+  background-size: 200% 100%;
+  background-position: right center;
+  visibility: hidden;
+}
+.eyelid[data-closed="true"] {
+  visibility: visible;
+}
+.flow {
+  mask-size: 100% 100%;
+  overflow: hidden;
+}
+.actor,
+.start {
+  pointer-events: auto;
+  cursor: pointer;
+  border-radius: 32%;
+}
+.actor::before {
+  content: "";
+  position: absolute;
+  bottom: 1%;
+  left: 19%;
+  width: 65%;
+  height: 4%;
+  background: #3b1c09a8;
+  filter: blur(6px);
+  border-radius: 50%;
+}
+.ptero::before {
+  display: none;
+}
+.actor img:not(.eyelid) {
+  filter: drop-shadow(0 3px 3px #472d192e);
+}
+.logo {
+  filter: drop-shadow(0 5px 4px #5a2d1d36);
+}
+.welcome {
+  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #fff);
+}
+.start {
+  filter: drop-shadow(0 4px 3px #5b290ea8);
+}
+.start:hover {
+  filter: brightness(1.05) drop-shadow(0 5px 3px #5b290ea8);
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #152f59;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff6c6;
+}
+button:active {
+  filter: brightness(0.9);
+}
+.controls {
+  position: absolute;
+  z-index: 100;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+}
+.wood {
+  width: 44px;
+  height: 44px;
+  border: 2px solid #fff7cc;
+  border-radius: 50%;
+  background: #ffdfa2;
+  color: #72370f;
+  box-shadow:
+    inset 0 -4px #e2a24e,
+    inset 0 3px #fff0c2,
+    0 2px #94491a,
+    0 4px 6px #44221954;
+}
+.wood:hover {
+  background: #ffefbb;
+}
+dialog {
+  margin: auto;
+  background: #ffe5b8;
+  color: #432210;
+  padding: 1.3rem;
+  width: min(90vw, 340px);
+  border-radius: 28px;
+  border: 4px solid #fff2cb;
+  box-shadow:
+    0 6px #af642e,
+    0 16px 28px #40261755;
+}
+dialog::backdrop {
+  background: #30261973;
+}
+dialog h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+dialog label {
+  min-height: 48px;
+  margin-top: 0.8rem;
+}
+dialog select {
+  padding: 0.65rem 1rem;
+  border-radius: 1rem;
+  background: #fff8df;
+}
+dialog input {
+  accent-color: #507314;
+  width: 22px;
+  height: 22px;
+}
+[role="alert"] {
+  padding: 2rem;
+  background: #fff2c9;
+}
+[role="alert"] button {
+  text-decoration: underline;
+}
+
+.controls > .wood {
+  position: relative;
+  background: transparent;
+  border: none;
+  width: clamp(44px, 3.8vw, 64px);
+  height: auto;
+  cursor: pointer;
+}
+.controls > .wood:not(:focus-visible) {
+  box-shadow: none;
+}
+.controls > .wood:hover {
+  filter: brightness(1.12);
+}
+.controls > .wood[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 16%;
+  width: 68%;
+  height: 9%;
+  background: #a52b0f;
+  outline: 1px solid #ffefbb;
+  border-radius: 1rem;
+  transform: rotate(-45deg);
+}
+.water {
+  mask-image: radial-gradient(
+    ellipse 4% 13% at 77% 46%,
+    black 50%,
+    transparent
+  );
+}
+.cloud {
+  mask-image: radial-gradient(
+    ellipse 15% 9% at 32% 12%,
+    black 50%,
+    transparent
+  );
+}
+.leaves {
+  mask-image: radial-gradient(
+    ellipse 14% 15% at 11% 12%,
+    black 50%,
+    transparent
+  );
+}

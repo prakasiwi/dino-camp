@@ -1,0 +1,45 @@
+.review-nav {
+  position: fixed;
+  z-index: 110;
+  top: max(4px, env(safe-area-inset-top));
+  left: 4px;
+  max-width: calc(100vw - 120px);
+  display: flex;
+  align-items: center;
+  background: #44240f;
+  color: #fff6d9;
+  border-radius: 12px;
+  padding: 3px;
+  font: 600 14px system-ui;
+}
+.review-nav :is(button, select) {
+  cursor: pointer;
+  min-height: 38px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+.review-nav select {
+  min-width: 0;
+  background: #fff4d6;
+  color: #32190a;
+  border-radius: 8px;
+}
+.review-nav button:focus-visible {
+  outline-color: #ffcd4b;
+}
+@media (max-width: 540px) {
+  .review-nav {
+    font-size: 12px;
+  }
+  .review-nav :is(button, select) {
+    padding: 3px;
+  }
+  .review-nav button {
+    min-width: 24px;
+  }
+}
+@media (min-width: 721px) {
+  #root:has(.review-nav) .adventure .scene-body:has(> .toolbar) {
+    padding-top: 56px;
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "dino-camp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "review": "node tests/review.mjs",
+    "review:interactions": "node tests/refinements.mjs",
+    "review:screens": "node tests/screens.mjs",
+    "lint": "eslint src api server tests/unit",
+    "assets": "node tools/extract.mjs",
+    "proof": "node tools/preview.mjs --gif",
+    "portable": "npm run build && node tools/portable.mjs",
+    "rehearsal": "node tools/rehearsal.mjs",
+    "e2e": "node tests/journey.mjs"
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "^5.2.5",
+    "@radix-ui/react-slot": "^1.2.3",
+    "class-variance-authority": "^0.7.1",
+    "howler": "^2.2.4",
+    "lucide-react": "^0.540.0",
+    "motion": "^12.23.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.62.0",
+    "zod": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/howler": "^2.2.12",
+    "@types/node": "^22.17.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.34.0",
+    "playwright": "^1.55.0",
+    "sharp": "^0.34.3",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.41.0",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.4"
+  }
+}

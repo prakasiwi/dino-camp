@@ -1,0 +1,292 @@
+[
+  {
+    "path": "README.md",
+    "bytes": 434,
+    "sha256": "628297fc0afd29370bb3ec4c8ffae77db2044abb6630e766e85b17805da2d271"
+  },
+  {
+    "path": "asset-manifest.json",
+    "bytes": 7679,
+    "sha256": "218ca2e624c4c830959b5e28a97208030ba01f2c9aa6591eac19a8025e8fb3cd"
+  },
+  {
+    "path": "assets/sheets/baby-dino-poses.png",
+    "bytes": 2320146,
+    "sha256": "b1639dc216607948c24c7c10737fe03440ba2defc924d603b7fcb8d10a8cddb2",
+    "index": 2,
+    "group": "baby-dino",
+    "width": 1122,
+    "height": 1402,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/brachio-poses.png",
+    "bytes": 1378381,
+    "sha256": "7171c36951dffa9bbfd03925af0f0c1df0e9ae2495bce66fda4a7fd0cde079b2",
+    "index": 6,
+    "group": "brachio",
+    "width": 1122,
+    "height": 1402,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/combined-ui-props.png",
+    "bytes": 2238118,
+    "sha256": "23f03e7052854ecc2dcc6344b8d65db773d8a868b2e1ac50c70b941afe65696b",
+    "index": 8,
+    "group": "props",
+    "width": 1122,
+    "height": 1402,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/cute_dinosaur_character_sticker_sheet.png",
+    "bytes": 1497872,
+    "sha256": "fa6d77a3428ad204af48caf83bb30d63a7e8a321381cbec9f1804130fc2949b4",
+    "index": 10,
+    "group": "stickers",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/dino_arrival_weather_choice_ui_assets.png",
+    "bytes": 1595090,
+    "sha256": "006d51c161a15f86083bc85e8611ea6461045ac60b0f9f736c9cf3291fcc4e4b",
+    "index": 11,
+    "group": "arrival",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/dino_camp_adventure_map.png",
+    "bytes": 3004841,
+    "sha256": "78fe0e78a2479944c162419f4125e227791964e24fe58167429d1131d385c0ff",
+    "index": 12,
+    "group": "map",
+    "width": 1672,
+    "height": 941,
+    "alpha": false
+  },
+  {
+    "path": "assets/sheets/dino_camp_expression_character_sheet.png",
+    "bytes": 2821387,
+    "sha256": "4d30ced05445af88af2b9a2447d5510515415e7a933013067f4e5c91c8391685",
+    "index": 13,
+    "group": "expression",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/dino_camp_facilitator_ui_asset_sheet.png",
+    "bytes": 2489933,
+    "sha256": "ac06e44a0a96033e10698b2e761a0e6d27528572986717af8f491fb366a26289",
+    "index": 14,
+    "group": "facilitator",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/dino_camp_lobby_asset_collection.png",
+    "bytes": 2081797,
+    "sha256": "4740d2b71529da720d77e1d739cb1307bd5c4f827d6ac14463fdd532237b087c",
+    "index": 15,
+    "group": "lobby",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/dino_camp_retro_game_ui_set.png",
+    "bytes": 1248715,
+    "sha256": "995b4356aa179cca8c7377ebca330925a4a4812a7cd6985e7870315f412a2019",
+    "index": 16,
+    "group": "landing-ui",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/dino_camp_six_row_action_sprite_sheet.png",
+    "bytes": 2802401,
+    "sha256": "e2a9dcbccfbe70e7cc49cc09c60908a366d0a4cbdbbcae904b1122a321b2ee6a",
+    "index": 17,
+    "group": "action",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/dino_camp_ui_asset_collection.png",
+    "bytes": 2219515,
+    "sha256": "a3c15ef3f0820eb5807631d2e870fa8a9309e136da9280817b702e6106092ec1",
+    "index": 18,
+    "group": "navigation-ui",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/dino_camp_wisdom_and_river_assets.png",
+    "bytes": 2666436,
+    "sha256": "1d97cd4c4bb2f9a7296b2acf63b8c80bd8b1a96810833db96f3651cacdde53bd",
+    "index": 19,
+    "group": "wisdom-river",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/fossil_hunt_adventure_asset_sheet.png",
+    "bytes": 1903393,
+    "sha256": "cc26b07249642623318ed07bf4b8033a7a0442ecffdb29bb8c4fa200be9b4a67",
+    "index": 20,
+    "group": "fossil",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/navigation-environments.png",
+    "bytes": 2954738,
+    "sha256": "2c7da91214cad6765bcd7628990e6663a1007ebe1a214126e4ae37373b427fb5",
+    "index": 7,
+    "group": "navigation",
+    "width": 1448,
+    "height": 1086,
+    "alpha": false
+  },
+  {
+    "path": "assets/sheets/our_2026_journal_asset_sheet.png",
+    "bytes": 2515637,
+    "sha256": "3464aaec3cec4aef171ba18532e6f2b4df2ba685546b3b0e4c6b802868f047ae",
+    "index": 21,
+    "group": "journal",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/prehistoric_tropical_waterfall_valley.png",
+    "bytes": 2577823,
+    "sha256": "3d76fa3f7e3d02f7f8148dccf9f39e43ab895ed4e754e9ef0a16dd663178dcc7",
+    "index": 22,
+    "group": "valley",
+    "width": 1672,
+    "height": 941,
+    "alpha": false
+  },
+  {
+    "path": "assets/sheets/prehistoric_waterfall_valley_paradise.png",
+    "bytes": 2397240,
+    "sha256": "8c7a01cb35345298349113dd53ffbf9c281b3aa740c44703eaf6ae27850f2966",
+    "index": 23,
+    "group": "paradise",
+    "width": 1672,
+    "height": 941,
+    "alpha": false
+  },
+  {
+    "path": "assets/sheets/ptero-poses.png",
+    "bytes": 1451141,
+    "sha256": "ed3df4be68006fb08d6cba73f7d4747c1ea42229e1505855c0e3a83543529122",
+    "index": 4,
+    "group": "ptero",
+    "width": 1122,
+    "height": 1402,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/rex-poses.png",
+    "bytes": 1371205,
+    "sha256": "8008e10b8aa40f84c709ffe436e7d07fa1985df43eb7d6ed037378c55b276612",
+    "index": 3,
+    "group": "rex",
+    "width": 1122,
+    "height": 1402,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/stages-1-4-environments.png",
+    "bytes": 3032568,
+    "sha256": "d274c4282f16c93e5b93a0bcf6f4b3beb896df34f5802c1e770dd6a5d85a366e",
+    "index": 1,
+    "group": "early-environments",
+    "width": 1448,
+    "height": 1086,
+    "alpha": false
+  },
+  {
+    "path": "assets/sheets/stages-5-7-and-facilitator-environments.png",
+    "bytes": 2864885,
+    "sha256": "28c9667d1dd629e76645659b73d40c712938ea47382d46d81937ee780b6f7629",
+    "index": 0,
+    "group": "late-environments",
+    "width": 1448,
+    "height": 1086,
+    "alpha": false
+  },
+  {
+    "path": "assets/sheets/stego-poses.png",
+    "bytes": 1459789,
+    "sha256": "3bb0ce14f7232abb2ea12ae2cf602ea16b701362abb8ca98e08c71964fe34e21",
+    "index": 5,
+    "group": "stego",
+    "width": 1122,
+    "height": 1402,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/trico-poses.png",
+    "bytes": 1305763,
+    "sha256": "169dc8e3767239a73f8867ecc30e0febf55064d6ca25d6acac7ba319e6fdb4dd",
+    "index": 9,
+    "group": "trico",
+    "width": 1122,
+    "height": 1402,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/vibrant_prehistoric_dino_camp_clearing.png",
+    "bytes": 2846333,
+    "sha256": "cade690f15215e69e45fc0f9d88c19262f06ee2d68bb4688ef8b057952acb5c9",
+    "index": 24,
+    "group": "clearing",
+    "width": 1672,
+    "height": 941,
+    "alpha": false
+  },
+  {
+    "path": "assets/sheets/vibrant_tropical_dino_camp_entrance.png",
+    "bytes": 2313067,
+    "sha256": "c7e36d93a963ef1d670e04a4347ee7db604be2907a9cc105ecd934f99de441fb",
+    "index": 25,
+    "group": "entrance",
+    "width": 1672,
+    "height": 941,
+    "alpha": false
+  },
+  {
+    "path": "assets/sheets/volcano_valley_backpack_ui_assets.png",
+    "bytes": 2018243,
+    "sha256": "1768a0e539afacd5889d614f97809359b4a1bfc5fd4e5239853e6ab5ee8d2ed7",
+    "index": 26,
+    "group": "volcano",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  },
+  {
+    "path": "assets/sheets/whispering_cave_reflection_ui_assets.png",
+    "bytes": 2146616,
+    "sha256": "3f743e22a5be92d7f2e84f2c053800ab1667954a8590df49421e21c7aa8b4625",
+    "index": 27,
+    "group": "cave",
+    "width": 1448,
+    "height": 1086,
+    "alpha": true
+  }
+]

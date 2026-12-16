@@ -1,0 +1,198 @@
+relative to dino-camp,bytes,action,reason,recovery
+.DS_Store,10244,remove metadata,Finder metadata,archive/.DS_Store
+dino-assets/.DS_Store,6148,remove metadata,Finder metadata,archive/dino-assets/.DS_Store
+dino-assets/assets/.DS_Store,6148,remove metadata,Finder metadata,archive/dino-assets/assets/.DS_Store
+dino-camp-requirements/.DS_Store,6148,remove metadata,Finder metadata,archive/dino-camp-requirements/.DS_Store
+audio/.DS_Store,8196,remove metadata,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/.DS_Store
+audio/LICENSES.md,638,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/LICENSES.md
+audio/README.md,1270,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/README.md
+audio/ambient/birds.ogg,209858,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/birds.ogg
+audio/ambient/campfire.ogg,277602,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/campfire.ogg
+audio/ambient/cave.ogg,180661,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/cave.ogg
+audio/ambient/fog.ogg,153970,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/fog.ogg
+audio/ambient/forest.ogg,216993,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/forest.ogg
+audio/ambient/leaves.ogg,260650,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/leaves.ogg
+audio/ambient/night.ogg,223076,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/night.ogg
+audio/ambient/rain.ogg,272363,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/rain.ogg
+audio/ambient/river.ogg,251818,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/river.ogg
+audio/ambient/storm.ogg,267946,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/storm.ogg
+audio/ambient/volcano.ogg,87201,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/volcano.ogg
+audio/ambient/waterfall.ogg,266320,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/waterfall.ogg
+audio/ambient/wind.ogg,178932,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/ambient/wind.ogg
+audio/audio-manifest.json,16173,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/audio-manifest.json
+audio/bgm/adventure.ogg,184378,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/bgm/adventure.ogg
+audio/bgm/campfire.ogg,259217,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/bgm/campfire.ogg
+audio/bgm/exploration.ogg,226647,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/bgm/exploration.ogg
+audio/bgm/forest.ogg,254333,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/bgm/forest.ogg
+audio/bgm/lobby.ogg,212809,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/bgm/lobby.ogg
+audio/bgm/reflection.ogg,306036,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/bgm/reflection.ogg
+audio/sfx/achievement.ogg,9537,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/achievement.ogg
+audio/sfx/arrival.ogg,6872,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/arrival.ogg
+audio/sfx/celebration.ogg,13429,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/celebration.ogg
+audio/sfx/click.ogg,5319,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/click.ogg
+audio/sfx/closing.ogg,11153,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/closing.ogg
+audio/sfx/confirm.ogg,6827,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/confirm.ogg
+audio/sfx/fireworks.ogg,16372,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/fireworks.ogg
+audio/sfx/footsteps.ogg,6375,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/footsteps.ogg
+audio/sfx/happy.ogg,8126,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/happy.ogg
+audio/sfx/hover.ogg,5161,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/hover.ogg
+audio/sfx/jump.ogg,6201,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/jump.ogg
+audio/sfx/laugh.ogg,7089,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/laugh.ogg
+audio/sfx/modal-close.ogg,5636,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/modal-close.ogg
+audio/sfx/modal-open.ogg,5737,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/modal-open.ogg
+audio/sfx/notification.ogg,6906,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/notification.ogg
+audio/sfx/page-turn.ogg,10256,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/page-turn.ogg
+audio/sfx/ready.ogg,6469,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/ready.ogg
+audio/sfx/reopen.ogg,6681,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/reopen.ogg
+audio/sfx/return.ogg,6634,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/return.ogg
+audio/sfx/save.ogg,7903,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/save.ogg
+audio/sfx/select.ogg,6497,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/select.ogg
+audio/sfx/sparkle.ogg,8660,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/sparkle.ogg
+audio/sfx/start.ogg,7424,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/start.ogg
+audio/sfx/timer-end.ogg,7704,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/timer-end.ogg
+audio/sfx/timer.ogg,6039,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/timer.ogg
+audio/sfx/travel.ogg,7279,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/travel.ogg
+audio/sfx/warning.ogg,6116,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/warning.ogg
+audio/sfx/water-splash.ogg,11703,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/water-splash.ogg
+audio/sfx/wave.ogg,6169,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/wave.ogg
+audio/sfx/welcome.ogg,8013,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/welcome.ogg
+audio/sfx/whoosh.ogg,9565,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/whoosh.ogg
+audio/sfx/wish.ogg,9318,archive,"54 verified identical runtime files, SHA256 fixture replaces source reader",archive/audio/sfx/wish.ogg
+prototypes/legacy/cloud-bank.webp,5226,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/cloud-bank.webp
+prototypes/legacy/package-lock.json,200676,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/package-lock.json
+prototypes/legacy/package.json,1369,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/package.json
+prototypes/legacy/src/app/main.tsx,1424,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/app/main.tsx
+prototypes/legacy/src/app/style.css,4433,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/app/style.css
+prototypes/legacy/src/components/game-ui/Camp.tsx,3126,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/components/game-ui/Camp.tsx
+prototypes/legacy/src/components/game-ui/Preview.tsx,1150,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/components/game-ui/Preview.tsx
+prototypes/legacy/src/components/ui/button.tsx,780,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/components/ui/button.tsx
+prototypes/legacy/src/game/animations/useController.ts,1223,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/animations/useController.ts
+prototypes/legacy/src/game/audio/useCampSound.ts,600,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/audio/useCampSound.ts
+prototypes/legacy/src/game/cameras/Camera.tsx,820,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/cameras/Camera.tsx
+prototypes/legacy/src/game/characters/Rex.tsx,1377,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/characters/Rex.tsx
+prototypes/legacy/src/game/engine/Engine.tsx,1577,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/engine/Engine.tsx
+prototypes/legacy/src/game/engine/quality.ts,202,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/engine/quality.ts
+prototypes/legacy/src/game/environments/Island.tsx,8003,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/environments/Island.tsx
+prototypes/legacy/src/game/lighting/Sun.tsx,589,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/lighting/Sun.tsx
+prototypes/legacy/src/game/scenes/Landing.tsx,762,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/scenes/Landing.tsx
+prototypes/legacy/src/game/scenes/RexReview.tsx,6165,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/scenes/RexReview.tsx
+prototypes/legacy/src/game/scenes/review.css,601,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/scenes/review.css
+prototypes/legacy/src/game/shared/materials.ts,700,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/game/shared/materials.ts
+prototypes/legacy/src/stores/game.ts,946,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/src/stores/game.ts
+prototypes/legacy/tests/review.mjs,4025,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tests/review.mjs
+prototypes/legacy/tests/rex-review.mjs,2358,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tests/rex-review.mjs
+prototypes/legacy/tests/unit/asset.test.ts,1439,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tests/unit/asset.test.ts
+prototypes/legacy/tests/unit/quality.test.ts,412,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tests/unit/quality.test.ts
+prototypes/legacy/tests/unit/recovery.test.mjs,828,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tests/unit/recovery.test.mjs
+prototypes/legacy/tools/blender.py,752,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tools/blender.py
+prototypes/legacy/tools/check-rex.mjs,6057,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tools/check-rex.mjs
+prototypes/legacy/tools/compare.cjs,653,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tools/compare.cjs
+prototypes/legacy/tools/inspect.cjs,4403,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tools/inspect.cjs
+prototypes/legacy/tools/pose.cjs,2466,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tools/pose.cjs
+prototypes/legacy/tools/rex.py,10348,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tools/rex.py
+prototypes/legacy/tools/sound.py,537,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/legacy/tools/sound.py
+prototypes/phase-01/rex.glb,846860,archive,"retired 3D path outside TypeScript, tests and extraction",archive/prototypes/phase-01/rex.glb
+docs/design/visual-review/phase-01-recovery/PROMPT.md,1863,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/PROMPT.md
+docs/design/visual-review/phase-01-recovery/README.md,8202,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/README.md
+docs/design/visual-review/phase-01-recovery/master-rex.png,78908,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/master-rex.png
+docs/design/visual-review/phase-01-recovery/reference-comparison.png,498278,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/reference-comparison.png
+docs/design/visual-review/phase-01-recovery/rex-back.png,234528,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/rex-back.png
+docs/design/visual-review/phase-01-recovery/rex-front.png,247784,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/rex-front.png
+docs/design/visual-review/phase-01-recovery/rex-happy-front.png,255532,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/rex-happy-front.png
+docs/design/visual-review/phase-01-recovery/rex-happy.png,258411,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/rex-happy.png
+docs/design/visual-review/phase-01-recovery/rex-neutral.png,249606,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/rex-neutral.png
+docs/design/visual-review/phase-01-recovery/rex-sheet.png,1067970,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/rex-sheet.png
+docs/design/visual-review/phase-01-recovery/rex-side.png,242084,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/rex-side.png
+docs/design/visual-review/phase-01-recovery/validation.json,140,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-recovery/validation.json
+docs/design/visual-review/phase-01-image-based/Dino-Camp.html,11691733,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/Dino-Camp.html
+docs/design/visual-review/phase-01-image-based/REPORT.md,6529,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/REPORT.md
+docs/design/visual-review/phase-01-image-based/clean-plate.webp,524666,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/clean-plate.webp
+docs/design/visual-review/phase-01-image-based/landing-4k-upscaled.png,19242533,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/landing-4k-upscaled.png
+docs/design/visual-review/phase-01-image-based/layers-comparison.png,5436281,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/layers-comparison.png
+docs/design/visual-review/phase-01-image-based/layers-phone.png,756890,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/layers-phone.png
+docs/design/visual-review/phase-01-image-based/layers-tablet.png,1696277,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/layers-tablet.png
+docs/design/visual-review/phase-01-image-based/layers-wide.png,3363247,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/layers-wide.png
+docs/design/visual-review/phase-01-image-based/layers.png,2543750,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/layers.png
+docs/design/visual-review/phase-01-image-based/motion-study.gif,781447,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/motion-study.gif
+docs/design/visual-review/phase-01-image-based/offline.json,155,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/offline.json
+docs/design/visual-review/phase-01-image-based/rex-before-after.png,922243,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/rex-before-after.png
+docs/design/visual-review/phase-01-image-based/sources/blink.png,1562995,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/sources/blink.png
+docs/design/visual-review/phase-01-image-based/sources/choose.png,342625,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/sources/choose.png
+docs/design/visual-review/phase-01-image-based/sources/fills.png,2288938,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/sources/fills.png
+docs/design/visual-review/phase-01-image-based/sources/plate.png,2548085,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/sources/plate.png
+docs/design/visual-review/phase-01-image-based/sources/rex-head.png,950529,archive,"retired reference experiment, test comparison image retained separately",archive/docs/design/visual-review/phase-01-image-based/sources/rex-head.png
+docs/design/visual-review/phase-01-local/Dino-Camp.html,11600454,archive,"outdated generated portable preview, npm run portable",archive/docs/design/visual-review/phase-01-local/Dino-Camp.html
+tools/sound.py,543,archive,retired generator and WAV absent from Howler registry and baseline JS,archive/tools/sound.py
+public/assets/audio/forest.wav,256044,archive,retired generator and WAV absent from Howler registry and baseline JS,archive/public/assets/audio/forest.wav
+node_modules/.vite/vitest/CACHEDIR.TAG,178,remove cache,regenerated by test/dev,archive/node_modules/.vite/vitest/CACHEDIR.TAG
+node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json,1664,remove cache,regenerated by test/dev,archive/node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json
+node_modules/.vite/deps/_metadata.json,2466,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/_metadata.json
+node_modules/.vite/deps/chunk-42VKYGK5.js.map,27549,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/chunk-42VKYGK5.js.map
+node_modules/.vite/deps/howler.js,86731,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/howler.js
+node_modules/.vite/deps/chunk-IHX5ECWY.js,47272,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/chunk-IHX5ECWY.js
+node_modules/.vite/deps/chunk-ZPWHCABL.js,1928,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/chunk-ZPWHCABL.js
+node_modules/.vite/deps/chunk-IHX5ECWY.js.map,73871,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/chunk-IHX5ECWY.js.map
+node_modules/.vite/deps/react-dom_client.js,1113238,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react-dom_client.js
+node_modules/.vite/deps/@radix-ui_react-slot.js.map,17864,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/@radix-ui_react-slot.js.map
+node_modules/.vite/deps/chunk-ZPWHCABL.js.map,93,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/chunk-ZPWHCABL.js.map
+node_modules/.vite/deps/react_jsx-dev-runtime.js,12717,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react_jsx-dev-runtime.js
+node_modules/.vite/deps/react.js,117,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react.js
+node_modules/.vite/deps/motion_react.js.map,1144088,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/motion_react.js.map
+node_modules/.vite/deps/react-dom_client.js.map,1729862,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react-dom_client.js.map
+node_modules/.vite/deps/class-variance-authority.js,2754,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/class-variance-authority.js
+node_modules/.vite/deps/react-dom.js.map,93,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react-dom.js.map
+node_modules/.vite/deps/react-hook-form.js,80238,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react-hook-form.js
+node_modules/.vite/deps/chunk-D52COROP.js,13321,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/chunk-D52COROP.js
+node_modules/.vite/deps/chunk-D52COROP.js.map,20113,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/chunk-D52COROP.js.map
+node_modules/.vite/deps/class-variance-authority.js.map,5595,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/class-variance-authority.js.map
+node_modules/.vite/deps/@radix-ui_react-slot.js,8743,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/@radix-ui_react-slot.js
+node_modules/.vite/deps/react_jsx-runtime.js.map,93,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react_jsx-runtime.js.map
+node_modules/.vite/deps/howler.js.map,161951,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/howler.js.map
+node_modules/.vite/deps/react_jsx-runtime.js,159,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react_jsx-runtime.js
+node_modules/.vite/deps/package.json,23,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/package.json
+node_modules/.vite/deps/lucide-react.js,926928,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/lucide-react.js
+node_modules/.vite/deps/react-dom.js,155,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react-dom.js
+node_modules/.vite/deps/motion_react.js,456859,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/motion_react.js
+node_modules/.vite/deps/react.js.map,93,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react.js.map
+node_modules/.vite/deps/react_jsx-dev-runtime.js.map,19184,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react_jsx-dev-runtime.js.map
+node_modules/.vite/deps/zustand.js.map,3035,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/zustand.js.map
+node_modules/.vite/deps/lucide-react.js.map,3138035,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/lucide-react.js.map
+node_modules/.vite/deps/zustand.js,1925,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/zustand.js
+node_modules/.vite/deps/react-hook-form.js.map,187227,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/react-hook-form.js.map
+node_modules/.vite/deps/chunk-42VKYGK5.js,16854,remove cache,regenerated by test/dev,archive/node_modules/.vite/deps/chunk-42VKYGK5.js
+node_modules/.vitest-cache/_metadata.json,32,remove cache,regenerated by test/dev,archive/node_modules/.vitest-cache/_metadata.json
+node_modules/.vitest-cache/b98a1c6547b66cafacd21ec1349fe96936c0d5de,5382,remove cache,regenerated by test/dev,archive/node_modules/.vitest-cache/b98a1c6547b66cafacd21ec1349fe96936c0d5de
+node_modules/.vitest-cache/55ada13009951ee0c104800a5c2b71c26e16ccd4,1081,remove cache,regenerated by test/dev,archive/node_modules/.vitest-cache/55ada13009951ee0c104800a5c2b71c26e16ccd4
+node_modules/.vitest-cache/CACHEDIR.TAG,178,remove cache,regenerated by test/dev,archive/node_modules/.vitest-cache/CACHEDIR.TAG
+node_modules/.vitest-cache/_manifest-dino-camp-169ddc36.json,372,remove cache,regenerated by test/dev,archive/node_modules/.vitest-cache/_manifest-dino-camp-169ddc36.json
+node_modules/.vitest-cache/237843385dd764c0b99c66712e9634d57b397299,1042,remove cache,regenerated by test/dev,archive/node_modules/.vitest-cache/237843385dd764c0b99c66712e9634d57b397299
+node_modules/.vitest-cache/e75f119aa793f94d305e04c22df230d4cc36d69d,2408,remove cache,regenerated by test/dev,archive/node_modules/.vitest-cache/e75f119aa793f94d305e04c22df230d4cc36d69d
+node_modules/.vitest-cache/edb7a7a9cb609bb092dc0f942bfad27f9b8c29cd,2369,remove cache,regenerated by test/dev,archive/node_modules/.vitest-cache/edb7a7a9cb609bb092dc0f942bfad27f9b8c29cd
+src/game/shared/scene.tsx,7012,edit,remove unreferenced speech component/style,before.tar
+src/app/adventure.css,26029,edit,remove unreferenced speech component/style,before.tar
+tools/rehearsal.mjs,745,edit,avoid echoing configured password,before.tar
+.gitignore,60,edit,"Q.0 build, reference, documentation or integrity update",before.tar
+src/game/audio/manager.ts,8652,edit,"Q.0 build, reference, documentation or integrity update",before.tar
+public/assets/asset-manifest.json,232099,edit,"Q.0 build, reference, documentation or integrity update",before.tar
+docs/AUDIO-SYSTEM.md,5363,edit,"Q.0 build, reference, documentation or integrity update",before.tar
+docs/design/visual-review/phase-01-local/REPORT.md,3068,edit,"Q.0 build, reference, documentation or integrity update",before.tar
+docs/design/visual-review/phase-01-local/inventory.json,8211,edit,"Q.0 build, reference, documentation or integrity update",before.tar
+tests/audio.mjs,1771,edit,"Q.0 build, reference, documentation or integrity update",before.tar
+tests/unit/phase-p.test.ts,4828,edit,"Q.0 build, reference, documentation or integrity update",before.tar
+tools/portable.mjs,1575,edit,"Q.0 build, reference, documentation or integrity update",before.tar
+tools/extract.mjs,12721,edit,"Q.0 build, reference, documentation or integrity update",before.tar
+prototypes/image-based-v1/tools/extract.mjs,17054,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/tools/extract.mjs
+prototypes/image-based-v1/tools/preview.mjs,3487,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/tools/preview.mjs
+prototypes/image-based-v1/tests/review.mjs,4843,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/tests/review.mjs
+prototypes/image-based-v1/tests/unit/landing.test.ts,2964,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/tests/unit/landing.test.ts
+prototypes/image-based-v1/src/app/main.tsx,856,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/src/app/main.tsx
+prototypes/image-based-v1/src/app/style.css,2718,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/src/app/style.css
+prototypes/image-based-v1/src/components/game-ui/Controls.tsx,1905,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/src/components/game-ui/Controls.tsx
+prototypes/image-based-v1/src/components/ui/button.tsx,780,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/src/components/ui/button.tsx
+prototypes/image-based-v1/src/game/audio/useCampSound.ts,606,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/src/game/audio/useCampSound.ts
+prototypes/image-based-v1/src/game/engine/quality.ts,202,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/src/game/engine/quality.ts
+prototypes/image-based-v1/src/game/scenes/Landing.tsx,8378,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/src/game/scenes/Landing.tsx
+prototypes/image-based-v1/src/game/scenes/layout.ts,2522,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/src/game/scenes/layout.ts
+prototypes/image-based-v1/src/stores/game.ts,345,archive,"v1 archived implementation, outside production and current tests. Keep coherent input manifest and art for extraction",archive/prototypes/image-based-v1/src/stores/game.ts
+README.md,3383,edit,"Q.0 build, reference, documentation or integrity update",before.tar
+docs/DEVELOPMENT-STATUS.md,14241,edit,"Q.0 build, reference, documentation or integrity update",before.tar

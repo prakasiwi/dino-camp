@@ -1,0 +1,142 @@
+.controls .camp-settings {
+  box-sizing: border-box;
+  width: min(394px, 94vw);
+  max-width: 94vw;
+  max-height: 92dvh;
+  padding: clamp(12px, 4vw, 20px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  text-align: left;
+  font:
+    500 16px/1.25 Fredoka,
+    sans-serif;
+  color: #49260e;
+  background: linear-gradient(#fff3d1, #ffe5b8);
+  border: 3px solid #ac6327;
+}
+.camp-settings h2,
+.camp-settings h3 {
+  margin: 0;
+  text-align: left;
+  font-weight: 700;
+}
+.controls .camp-settings h2 {
+  font-size: 1.55rem;
+}
+.controls .camp-settings h3 {
+  font-size: 1.12rem;
+  color: #5a3712;
+}
+.controls .camp-settings section {
+  display: grid;
+  gap: 6px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 2px solid #c4854255;
+  min-width: 0;
+}
+.controls .camp-settings .camp-select {
+  margin: 0;
+  min-height: 40px;
+  padding: 6px 12px;
+}
+.controls .camp-settings label {
+  display: grid;
+  gap: 0 10px;
+  margin: 0;
+  min-height: 0;
+  line-height: 1.25;
+  font-weight: 500;
+  align-items: center;
+  cursor: pointer;
+}
+.camp-settings .volume-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.camp-settings .volume-row span:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+  color: #4c641a;
+  font-weight: 700;
+  text-align: right;
+}
+.controls .camp-settings .volume-row input[type="range"] {
+  grid-column: 1/-1;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: block;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  min-height: 28px;
+  box-shadow: none;
+  border: none;
+  background-color: transparent;
+  background-size: calc(100% - 20px) 7px;
+  background-position: center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.camp-settings input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  background: #ffcf45;
+  border: 2px solid #824618;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 2px #fff4ae,
+    0 2px 2px #60311a40;
+}
+.camp-settings input[type="range"]::-moz-range-track {
+  height: 7px;
+  background: transparent;
+}
+.camp-settings input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  background: #ffcf45;
+  border: 2px solid #824618;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 2px #fff4ae,
+    0 2px 2px #60311a40;
+}
+.controls .camp-settings .check-row {
+  grid-template-columns: 21px minmax(0, 1fr);
+  align-items: start;
+  padding: 5px 0;
+}
+.controls .camp-settings .check-row input {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  accent-color: #507314;
+}
+.controls .camp-settings .reset-mix {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  margin-top: 5px;
+  padding: 7px 10px;
+  border: 2px solid #a56320;
+  border-radius: 14px;
+  background: linear-gradient(#ffe595, #ffca47);
+  box-shadow: 0 3px #99531e;
+  font:
+    700 1rem/1.2 Fredoka,
+    sans-serif;
+  color: #532e0b;
+}
+.controls .camp-settings .reset-mix:hover {
+  filter: brightness(1.045);
+}
+@media (forced-colors: active) {
+  .controls .camp-settings .volume-row input[type="range"] {
+    appearance: auto;
+  }
+}

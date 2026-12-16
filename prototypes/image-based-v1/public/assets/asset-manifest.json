@@ -1,0 +1,779 @@
+{
+  "source": "public/references/master-design.webp",
+  "panel": [
+    0,
+    0,
+    546,
+    480
+  ],
+  "units": "Positions and sizes in 2x design pixels, top left relative to panel. Crop in master pixels (x,y,w,h). Anchor normalized. Plate extends 414 units each side.",
+  "assets": [
+    {
+      "id": "background",
+      "path": "/assets/environments/landing/background.webp",
+      "category": "environments",
+      "sourcePanel": "landing",
+      "crop": [
+        0,
+        0,
+        546,
+        480
+      ],
+      "width": 1920,
+      "height": 437,
+      "density": 1,
+      "processing": "plate or extracted mask",
+      "transparency": false,
+      "layer": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        -414,
+        0
+      ],
+      "size": [
+        1920,
+        437
+      ],
+      "scale": 1,
+      "animation": {},
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "clouds",
+      "path": "/assets/environments/landing/clouds.webp",
+      "category": "environments",
+      "sourcePanel": "landing",
+      "crop": [
+        0,
+        0,
+        546,
+        480
+      ],
+      "width": 247,
+      "height": 89,
+      "density": 1,
+      "processing": "plate or extracted mask",
+      "transparency": true,
+      "layer": 3,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        656,
+        23
+      ],
+      "size": [
+        247,
+        89
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "drift"
+      },
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "mountains",
+      "path": "/assets/environments/landing/mountains.webp",
+      "category": "environments",
+      "sourcePanel": "landing",
+      "crop": [
+        0,
+        0,
+        546,
+        480
+      ],
+      "width": 561,
+      "height": 221,
+      "density": 1,
+      "processing": "plate or extracted mask",
+      "transparency": true,
+      "layer": 7,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        -149,
+        199
+      ],
+      "size": [
+        561,
+        221
+      ],
+      "scale": 1,
+      "animation": {},
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "volcano",
+      "path": "/assets/environments/landing/volcano.webp",
+      "category": "environments",
+      "sourcePanel": "landing",
+      "crop": [
+        0,
+        0,
+        546,
+        480
+      ],
+      "width": 470,
+      "height": 351,
+      "density": 1,
+      "processing": "plate or extracted mask",
+      "transparency": true,
+      "layer": 10,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        710,
+        0
+      ],
+      "size": [
+        470,
+        351
+      ],
+      "scale": 1,
+      "animation": {},
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "forest",
+      "path": "/assets/environments/landing/forest.webp",
+      "category": "environments",
+      "sourcePanel": "landing",
+      "crop": [
+        0,
+        0,
+        546,
+        480
+      ],
+      "width": 1920,
+      "height": 389,
+      "density": 1,
+      "processing": "plate or extracted mask",
+      "transparency": true,
+      "layer": 15,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        -414,
+        336
+      ],
+      "size": [
+        1920,
+        389
+      ],
+      "scale": 1,
+      "animation": {},
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "waterfall",
+      "path": "/assets/environments/landing/waterfall.webp",
+      "category": "environments",
+      "sourcePanel": "landing",
+      "crop": [
+        0,
+        0,
+        546,
+        480
+      ],
+      "width": 168,
+      "height": 284,
+      "density": 1,
+      "processing": "plate or extracted mask",
+      "transparency": true,
+      "layer": 18,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        885,
+        288
+      ],
+      "size": [
+        168,
+        284
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "flow"
+      },
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "ground",
+      "path": "/assets/environments/landing/ground.webp",
+      "category": "environments",
+      "sourcePanel": "landing",
+      "crop": [
+        0,
+        0,
+        546,
+        480
+      ],
+      "width": 1920,
+      "height": 314,
+      "density": 1,
+      "processing": "plate or extracted mask",
+      "transparency": true,
+      "layer": 22,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        -414,
+        646
+      ],
+      "size": [
+        1920,
+        314
+      ],
+      "scale": 1,
+      "animation": {},
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "logo",
+      "path": "/assets/ui/logo/dino-camp.webp",
+      "category": "ui",
+      "sourcePanel": "landing",
+      "crop": [
+        166.5,
+        12,
+        280,
+        199.5
+      ],
+      "width": 1120,
+      "height": 798,
+      "density": 2,
+      "processing": "2x resample, bounded luminance sharpening or ink alpha refinement",
+      "transparency": true,
+      "layer": 42,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        333,
+        24
+      ],
+      "size": [
+        560,
+        399
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "settle"
+      },
+      "method": "image-edit",
+      "approval": "pending"
+    },
+    {
+      "id": "brachio",
+      "path": "/assets/characters/brachio/idle.png",
+      "category": "characters",
+      "sourcePanel": "landing",
+      "crop": [
+        0,
+        125,
+        198,
+        282
+      ],
+      "width": 792,
+      "height": 1088,
+      "density": 2,
+      "processing": "2x resample, bounded luminance sharpening or ink alpha refinement",
+      "transparency": true,
+      "layer": 50,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        -4,
+        255
+      ],
+      "size": [
+        396,
+        544
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "breathe",
+        "duration": 4.16,
+        "bounce": 1
+      },
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "stego",
+      "path": "/assets/characters/stego/idle.png",
+      "category": "characters",
+      "sourcePanel": "landing",
+      "crop": [
+        345,
+        250,
+        148,
+        148
+      ],
+      "width": 560,
+      "height": 576,
+      "density": 2,
+      "processing": "2x resample, bounded luminance sharpening or ink alpha refinement",
+      "transparency": true,
+      "layer": 51,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        694,
+        507
+      ],
+      "size": [
+        280,
+        288
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "breathe",
+        "duration": 4.54,
+        "bounce": 1
+      },
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "ptero",
+      "path": "/assets/characters/ptero/idle.png",
+      "category": "characters",
+      "sourcePanel": "landing",
+      "crop": [
+        392.5,
+        173.5,
+        153.5,
+        92.5
+      ],
+      "width": 604,
+      "height": 352,
+      "density": 2,
+      "processing": "2x resample, bounded luminance sharpening or ink alpha refinement",
+      "transparency": true,
+      "layer": 53,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        790,
+        353
+      ],
+      "size": [
+        302,
+        176
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "glide",
+        "duration": 3.78,
+        "bounce": 1
+      },
+      "method": "background-removal",
+      "approval": "pending"
+    },
+    {
+      "id": "baby-dino",
+      "path": "/assets/characters/baby-dino/idle.png",
+      "category": "characters",
+      "sourcePanel": "landing",
+      "crop": [
+        244,
+        286.5,
+        112.5,
+        126
+      ],
+      "width": 422,
+      "height": 554,
+      "density": 2,
+      "processing": "2x resample, bounded luminance sharpening or ink alpha refinement",
+      "transparency": true,
+      "layer": 54,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        495,
+        579
+      ],
+      "size": [
+        211,
+        277
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "breathe",
+        "duration": 4.16,
+        "bounce": 1
+      },
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "rex",
+      "path": "/assets/characters/rex/idle.png",
+      "category": "characters",
+      "sourcePanel": "landing",
+      "crop": [
+        105,
+        252.5,
+        135,
+        185
+      ],
+      "width": 526,
+      "height": 726,
+      "density": 2,
+      "processing": "2x resample, bounded luminance sharpening or ink alpha refinement",
+      "transparency": true,
+      "layer": 56,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        213,
+        508
+      ],
+      "size": [
+        263,
+        363
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "breathe",
+        "duration": 3.4,
+        "bounce": 1
+      },
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "rex-blink",
+      "path": "/assets/characters/rex/blink.png",
+      "category": "characters",
+      "sourcePanel": "landing",
+      "crop": [
+        119,
+        248,
+        124,
+        106
+      ],
+      "width": 1052,
+      "height": 726,
+      "density": 2,
+      "processing": "2x resample, bounded luminance sharpening or ink alpha refinement",
+      "transparency": true,
+      "layer": 56,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        213,
+        508
+      ],
+      "size": [
+        263,
+        363
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "sprite",
+        "frames": 2,
+        "closedMs": 128
+      },
+      "method": "image-edit",
+      "approval": "pending"
+    },
+    {
+      "id": "trico",
+      "path": "/assets/characters/trico/idle.png",
+      "category": "characters",
+      "sourcePanel": "landing",
+      "crop": [
+        404.5,
+        303.5,
+        132.5,
+        134.5
+      ],
+      "width": 502,
+      "height": 512,
+      "density": 2,
+      "processing": "2x resample, bounded luminance sharpening or ink alpha refinement",
+      "transparency": true,
+      "layer": 57,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        814,
+        620
+      ],
+      "size": [
+        251,
+        256
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "breathe",
+        "duration": 3.78,
+        "bounce": 1
+      },
+      "method": "inpainting",
+      "approval": "pending"
+    },
+    {
+      "id": "welcome",
+      "path": "/assets/ui/decorations/welcome.png",
+      "category": "ui",
+      "sourcePanel": "landing",
+      "crop": [
+        238,
+        216,
+        142,
+        32.5
+      ],
+      "width": 568,
+      "height": 130,
+      "density": 2,
+      "processing": "2x resample, bounded luminance sharpening or ink alpha refinement",
+      "transparency": true,
+      "layer": 65,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        476,
+        432
+      ],
+      "size": [
+        284,
+        65
+      ],
+      "scale": 1,
+      "animation": {},
+      "method": "image-edit",
+      "approval": "pending"
+    },
+    {
+      "id": "rocks",
+      "path": "/assets/environments/landing/rocks.webp",
+      "category": "environments",
+      "sourcePanel": "landing",
+      "crop": [
+        513,
+        374,
+        33,
+        106
+      ],
+      "width": 66,
+      "height": 212,
+      "density": 1,
+      "processing": "plate or extracted mask",
+      "transparency": true,
+      "layer": 70,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        1026,
+        748
+      ],
+      "size": [
+        66,
+        212
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "parallax"
+      },
+      "method": "background-removal",
+      "approval": "pending"
+    },
+    {
+      "id": "leaves",
+      "path": "/assets/environments/landing/leaves.webp",
+      "category": "environments",
+      "sourcePanel": "landing",
+      "crop": [
+        0,
+        328.5,
+        110,
+        151.5
+      ],
+      "width": 220,
+      "height": 303,
+      "density": 1,
+      "processing": "plate or extracted mask",
+      "transparency": true,
+      "layer": 72,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        0,
+        657
+      ],
+      "size": [
+        220,
+        303
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "sway"
+      },
+      "method": "background-removal",
+      "approval": "pending"
+    },
+    {
+      "id": "foreground",
+      "path": "/assets/environments/landing/foreground.webp",
+      "category": "environments",
+      "sourcePanel": "landing",
+      "crop": [
+        0,
+        421,
+        195,
+        59
+      ],
+      "width": 390,
+      "height": 118,
+      "density": 1,
+      "processing": "plate or extracted mask",
+      "transparency": true,
+      "layer": 74,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        0,
+        842
+      ],
+      "size": [
+        390,
+        118
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "parallax"
+      },
+      "method": "background-removal",
+      "approval": "pending"
+    },
+    {
+      "id": "vegetation",
+      "path": "/assets/environments/landing/vegetation.webp",
+      "category": "environments",
+      "sourcePanel": "landing",
+      "crop": [
+        441.5,
+        401.5,
+        104.5,
+        78.5
+      ],
+      "width": 209,
+      "height": 157,
+      "density": 1,
+      "processing": "plate or extracted mask",
+      "transparency": true,
+      "layer": 75,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "position": [
+        883,
+        803
+      ],
+      "size": [
+        209,
+        157
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "sway"
+      },
+      "method": "background-removal",
+      "approval": "pending"
+    },
+    {
+      "id": "start",
+      "path": "/assets/ui/buttons/start-adventure.webp",
+      "category": "ui",
+      "sourcePanel": "landing",
+      "crop": [
+        182,
+        409.5,
+        227,
+        57.5
+      ],
+      "width": 908,
+      "height": 230,
+      "density": 2,
+      "processing": "2x resample, bounded luminance sharpening or ink alpha refinement",
+      "transparency": true,
+      "layer": 92,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        364,
+        819
+      ],
+      "size": [
+        454,
+        115
+      ],
+      "scale": 1,
+      "animation": {
+        "type": "press"
+      },
+      "method": "background-removal",
+      "approval": "pending"
+    }
+  ],
+  "audio": {
+    "id": "forest-sound",
+    "path": "/assets/audio/forest.wav",
+    "category": "audio",
+    "sourcePanel": null,
+    "method": "local-synthesis",
+    "approval": "pending",
+    "loop": true
+  }
+}

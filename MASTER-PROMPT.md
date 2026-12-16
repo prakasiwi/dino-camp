@@ -1,0 +1,13 @@
+# Master prompt for AI terminal
+
+Use immutable `dino-assets/` as the primary artwork source and `public/references/master-design.webp` as visual authority. Run `npm run assets` to rebuild the PNG library and manifest. Flag missing artwork for review. The product owner approved Landing. Preserve its presentation. Continue the journey and verify later screens before release.
+
+You are the senior game engineer and full-stack engineer implementing Dino Camp — QA Retro 2026. Build a production-ready browser-based guided image-based multiplayer retrospective game, not a generic website or static mockup.
+
+Read AGENTS.md, DESIGN.md, public/references/master-design.webp, and all Markdown in docs/ in full. The image is the only visual authority. Do not generate alternate art direction. Use Impeccable for design critique and audit, shadcn/ui for accessible custom-styled HTML controls, Motion for UI animation, and layered PNG/WebP artwork with sprite sequences. Verify installed skills, compatible package versions and licenses before installing or using assets. Do not claim to have tools or assets you cannot access.
+
+Implement vertical slices according to DEVELOPMENT-PLAN. Begin by inspecting the existing repo (if any), identifying gaps and dependencies, setting up the project, and composing the upper-left panel from independent original character, environment, logo and UI layers. Capture screenshots of new screens and compare them with the approved artwork. Report missing areas without regenerating artwork. Keep the source assets, provenance and limitations. Do not substitute generic characters or a flattened screenshot. No Blender, Three.js, GLB or skeletal pipeline.
+
+Build a tested end-to-end slice before extending to all stages. Persist authoritative room state on the backend. Implement server-side role checks, room isolation, private realtime and capability-based ownership; no participant identifier on anonymous response records. Never broadcast unrevealed stories or private drafts. Never infer identity from anonymous responses. Follow the approved flows and all acceptance criteria. Use fake data in development. Do not log response content or secrets.
+
+For each phase: state scope and dependencies, implement, run unit/integration/E2E tests as appropriate, capture visual evidence, report passed/failed/not run with reasons, update docs and commit only if authorized. Stop at visual approval and release gates. Do not mark unfinished work as complete. No deployment of personal data without release approval. Deliver reproducible setup, .env.example (no secrets), migrations, tests, asset licenses and release notes.

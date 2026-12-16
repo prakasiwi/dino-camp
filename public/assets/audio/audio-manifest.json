@@ -1,0 +1,588 @@
+{
+  "version": "1.0",
+  "audioIdentity": "Cozy Prehistoric Fantasy Adventure",
+  "provenance": "Original synthesized compositions and effects; no imported samples",
+  "defaults": {
+    "master": 1,
+    "bgm": 0.2,
+    "ambient": 0.3,
+    "sfx": 0.5,
+    "discussionMode": true
+  },
+  "discussionMultipliers": {
+    "bgm": 0.25,
+    "ambient": 0.3333333333333333,
+    "sfx": 0.3
+  },
+  "crossfadeMs": 2500,
+  "stageMapping": {
+    "landing": {
+      "bgm": "lobby",
+      "ambient": [
+        "forest"
+      ]
+    },
+    "join": {
+      "bgm": "lobby",
+      "ambient": [
+        "forest"
+      ]
+    },
+    "choose-dino": {
+      "bgm": "lobby",
+      "ambient": [
+        "forest"
+      ]
+    },
+    "lobby": {
+      "bgm": "lobby",
+      "ambient": [
+        "forest"
+      ]
+    },
+    "map": {
+      "bgm": "exploration",
+      "ambient": [
+        "wind"
+      ]
+    },
+    "dino-arrival": {
+      "bgm": "lobby",
+      "ambient": [
+        "waterfall"
+      ]
+    },
+    "volcano-valley": {
+      "bgm": "adventure",
+      "ambient": [
+        "volcano"
+      ]
+    },
+    "whispering-cave": {
+      "bgm": "reflection",
+      "ambient": [
+        "cave"
+      ]
+    },
+    "fossil-hunt": {
+      "bgm": "adventure",
+      "ambient": [
+        "wind"
+      ]
+    },
+    "tree-of-wisdom": {
+      "bgm": "forest",
+      "ambient": [
+        "leaves"
+      ]
+    },
+    "crossing-the-river": {
+      "bgm": "campfire",
+      "ambient": [
+        "river"
+      ]
+    },
+    "the-last-campfire": {
+      "bgm": "campfire",
+      "ambient": [
+        "campfire",
+        "night"
+      ]
+    },
+    "ending": {
+      "bgm": "campfire",
+      "ambient": [
+        "campfire",
+        "night"
+      ]
+    },
+    "published-journal": {
+      "bgm": "campfire",
+      "ambient": [
+        "night"
+      ]
+    }
+  },
+  "weatherMapping": {
+    "sunny": [
+      "birds"
+    ],
+    "partly-cloudy": [
+      "wind"
+    ],
+    "rainy": [
+      "rain"
+    ],
+    "stormy": [
+      "storm"
+    ],
+    "rainbow": [
+      "rain",
+      "birds"
+    ],
+    "foggy": [
+      "fog"
+    ]
+  },
+  "assets": [
+    {
+      "id": "lobby",
+      "category": "bgm",
+      "path": "/assets/audio/bgm/lobby.ogg",
+      "loop": true,
+      "duration": 36.923,
+      "description": "Cheerful Adventure",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "exploration",
+      "category": "bgm",
+      "path": "/assets/audio/bgm/exploration.ogg",
+      "loop": true,
+      "duration": 40.851,
+      "description": "Fantasy Exploration",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "adventure",
+      "category": "bgm",
+      "path": "/assets/audio/bgm/adventure.ogg",
+      "loop": true,
+      "duration": 34.286,
+      "description": "Playful Discovery",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "reflection",
+      "category": "bgm",
+      "path": "/assets/audio/bgm/reflection.ogg",
+      "loop": true,
+      "duration": 53.333,
+      "description": "Calm Reflection",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "forest",
+      "category": "bgm",
+      "path": "/assets/audio/bgm/forest.ogg",
+      "loop": true,
+      "duration": 44.651,
+      "description": "Peaceful Forest",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "campfire",
+      "category": "bgm",
+      "path": "/assets/audio/bgm/campfire.ogg",
+      "loop": true,
+      "duration": 48.0,
+      "description": "Hopeful Campfire",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "forest",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/forest.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Soft forest with birds",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "wind",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/wind.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Gentle outdoor breeze",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "waterfall",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/waterfall.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Soft waterfall",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "volcano",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/volcano.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Distant low volcanic rumble",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "cave",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/cave.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Quiet cave with water drops",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "river",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/river.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Flowing river",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "campfire",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/campfire.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Crackling campfire",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "night",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/night.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Night crickets",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "rain",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/rain.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Gentle rain",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "storm",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/storm.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Rain and distant thunder",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "fog",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/fog.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Soft foggy wind",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "leaves",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/leaves.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Rustling leaves",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "birds",
+      "category": "ambient",
+      "path": "/assets/audio/ambient/birds.ogg",
+      "loop": true,
+      "duration": 24.0,
+      "description": "Sunny birds",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "click",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/click.ogg",
+      "loop": false,
+      "duration": 0.27,
+      "description": "Click",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "hover",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/hover.ogg",
+      "loop": false,
+      "duration": 0.225,
+      "description": "Hover",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "select",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/select.ogg",
+      "loop": false,
+      "duration": 0.4,
+      "description": "Select",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "modal-open",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/modal-open.ogg",
+      "loop": false,
+      "duration": 0.43,
+      "description": "Modal Open",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "modal-close",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/modal-close.ogg",
+      "loop": false,
+      "duration": 0.39,
+      "description": "Modal Close",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "save",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/save.ogg",
+      "loop": false,
+      "duration": 0.7,
+      "description": "Save",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "warning",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/warning.ogg",
+      "loop": false,
+      "duration": 0.5,
+      "description": "Warning",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "achievement",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/achievement.ogg",
+      "loop": false,
+      "duration": 1.0,
+      "description": "Achievement",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "sparkle",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/sparkle.ogg",
+      "loop": false,
+      "duration": 0.75,
+      "description": "Sparkle",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "notification",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/notification.ogg",
+      "loop": false,
+      "duration": 0.57,
+      "description": "Notification",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "timer",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/timer.ogg",
+      "loop": false,
+      "duration": 0.5,
+      "description": "Timer",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "timer-end",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/timer-end.ogg",
+      "loop": false,
+      "duration": 0.75,
+      "description": "Timer End",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "travel",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/travel.ogg",
+      "loop": false,
+      "duration": 0.85,
+      "description": "Travel",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "arrival",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/arrival.ogg",
+      "loop": false,
+      "duration": 0.75,
+      "description": "Arrival",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "welcome",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/welcome.ogg",
+      "loop": false,
+      "duration": 0.65,
+      "description": "Welcome",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "ready",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/ready.ogg",
+      "loop": false,
+      "duration": 0.5,
+      "description": "Ready",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "jump",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/jump.ogg",
+      "loop": false,
+      "duration": 0.4,
+      "description": "Jump",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "wave",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/wave.ogg",
+      "loop": false,
+      "duration": 0.5,
+      "description": "Wave",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "laugh",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/laugh.ogg",
+      "loop": false,
+      "duration": 0.6,
+      "description": "Laugh",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "happy",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/happy.ogg",
+      "loop": false,
+      "duration": 0.7,
+      "description": "Happy",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "reopen",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/reopen.ogg",
+      "loop": false,
+      "duration": 0.7,
+      "description": "Reopen",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "return",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/return.ogg",
+      "loop": false,
+      "duration": 0.7,
+      "description": "Return",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "wish",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/wish.ogg",
+      "loop": false,
+      "duration": 1.0,
+      "description": "Wish",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "celebration",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/celebration.ogg",
+      "loop": false,
+      "duration": 1.75,
+      "description": "Celebration",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "closing",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/closing.ogg",
+      "loop": false,
+      "duration": 1.65,
+      "description": "Closing",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "start",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/start.ogg",
+      "loop": false,
+      "duration": 1.0,
+      "description": "Start",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "confirm",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/confirm.ogg",
+      "loop": false,
+      "duration": 0.5,
+      "description": "Confirm",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "footsteps",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/footsteps.ogg",
+      "loop": false,
+      "duration": 0.22,
+      "description": "Footsteps",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "water-splash",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/water-splash.ogg",
+      "loop": false,
+      "duration": 0.55,
+      "description": "Water Splash",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "page-turn",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/page-turn.ogg",
+      "loop": false,
+      "duration": 0.45,
+      "description": "Page Turn",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "fireworks",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/fireworks.ogg",
+      "loop": false,
+      "duration": 0.95,
+      "description": "Fireworks",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    },
+    {
+      "id": "whoosh",
+      "category": "sfx",
+      "path": "/assets/audio/sfx/whoosh.ogg",
+      "loop": false,
+      "duration": 0.4,
+      "description": "Whoosh",
+      "origin": "Original procedural synthesis; no third-party recordings or samples"
+    }
+  ]
+}

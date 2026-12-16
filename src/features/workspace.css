@@ -1,0 +1,442 @@
+.notices {
+  position: fixed;
+  top: max(12%, 76px);
+  right: 1rem;
+  z-index: 40;
+  width: min(380px, 90vw);
+  pointer-events: none;
+}
+.workspace {
+  width: min(1380px, 97vw);
+  height: 100%;
+  display: grid;
+  grid-template-columns: 222px minmax(0, 1fr);
+  background: #673817;
+  color: #492707;
+  text-align: left;
+  border: 5px solid #80441d;
+  box-shadow: 0 6px 22px #43241366;
+  border-radius: 26px;
+  overflow: hidden;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 450;
+}
+.workspace nav {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  overflow: auto;
+  background: repeating-linear-gradient(
+    176deg,
+    #76401e,
+    #864d25 55px,
+    #582b13 58px
+  );
+}
+.workspace nav img {
+  width: 94px;
+  align-self: center;
+}
+.workspace nav h2 {
+  color: #fff1c6;
+  text-align: center;
+}
+.workspace .game-btn {
+  font-size: 15px;
+  min-height: 38px;
+  padding: 7px 12px;
+  color: #482606;
+}
+.workspace .game-btn[aria-pressed="true"] {
+  background: #376124;
+  color: white;
+}
+.desk {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  background: #fff4d8;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.workspace header {
+  padding: 12px 22px;
+  background: #ffdf93;
+  max-height: 36dvh;
+  overflow: auto;
+}
+.workspace header p {
+  display: inline;
+  margin: 0 12px;
+}
+.workspace .work {
+  padding: 18px clamp(12px, 3vw, 42px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.workspace h2 {
+  font-size: 25px;
+  margin: 6px 0 14px;
+}
+.workspace h3 {
+  font-size: 20px;
+  margin: 12px 0 5px;
+}
+.workspace li,
+.workspace article {
+  padding: 10px 4px;
+  border-bottom: 1px solid #d8b984;
+}
+.workspace li img {
+  display: inline-block;
+  width: 42px;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+.workspace label {
+  display: block;
+  margin-block: 8px;
+}
+.workspace input:not([type="checkbox"]),
+.workspace textarea {
+  width: 100%;
+  background: #fffdf6;
+  padding: 9px;
+  border: 1px solid #956032;
+  border-radius: 10px;
+  color: #40220b;
+}
+.workspace progress {
+  width: 100%;
+  accent-color: #486826;
+}
+.workspace .columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+}
+.workspace button:focus-visible {
+  outline: 3px solid #156486;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .workspace nav {
+    flex-direction: row;
+    padding: 3px;
+  }
+  .workspace nav img,
+  .workspace nav h2 {
+    display: none;
+  }
+  .workspace nav button {
+    flex: none;
+  }
+  .workspace header {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+}
+
+.workspace .parchment,
+.workspace .stone {
+  max-width: 100%;
+}
+.workspace .work :is(input[type="checkbox"], input[type="radio"]) {
+  width: 20px;
+  height: 20px;
+  accent-color: #426126;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.workspace .work summary {
+  display: inline-block;
+  font-size: 15px;
+}
+.workspace .work p {
+  margin-block: 7px;
+}
+.workspace .game-btn:disabled {
+  opacity: 0.62;
+}
+.workspace .work .story {
+  flex-wrap: wrap;
+}
+.scene-body > .stage-scroll:has(.workspace) {
+  padding: 8px 0 14px;
+}
+.stage-scroll .workspace {
+  width: min(1380px, 100%);
+}
+.sky {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.sky .prop {
+  width: 42px;
+}
+.camp-picker button[aria-label="Close"] {
+  margin-top: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .camp-notice progress {
+    animation: none;
+  }
+}
+.workspace .readouts,
+.journal-tabs,
+.live-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.workspace .readouts > * {
+  border-radius: 12px;
+  padding: 3px 10px;
+  background: #fff3cd;
+}
+.workspace .readouts strong {
+  margin-right: auto;
+}
+.workspace .game-btn.green {
+  color: #fffceb;
+  background: #416c25;
+}
+.workspace .game-btn.danger {
+  color: white;
+  background: #903b28;
+  box-shadow: 0 3px #50240e;
+}
+.workspace nav .game-btn:not([aria-pressed="true"]),
+.journal-tabs button,
+.workspace .results summary {
+  background: #fff0c3;
+  color: #5b310f;
+  border: 2px solid #d9aa64;
+  box-shadow: 0 2px #855028;
+  border-radius: 16px;
+  padding: 8px 12px;
+  line-height: 1.3;
+  white-space: normal;
+}
+.journal-tabs button[aria-pressed="true"] {
+  background: #426326;
+  color: #fff8db;
+}
+.journal-tabs button:disabled {
+  opacity: 0.62;
+}
+.workspace .results summary {
+  display: list-item;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.journal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(270px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.journal-grid aside {
+  position: sticky;
+  top: 0;
+}
+.workspace .work .results article {
+  padding: 12px;
+  background: #fffdf4;
+}
+.workspace .work .results,
+.workspace .work .note-box,
+.workspace .work li,
+.workspace .work input,
+.workspace .work textarea,
+.workspace .readouts {
+  font-family: inherit;
+  font-weight: 450;
+  line-height: 1.45;
+}
+.workspace progress {
+  height: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #8d5624;
+}
+.workspace progress::-webkit-progress-bar {
+  background: #f3deb1;
+}
+.workspace progress::-webkit-progress-value {
+  background: linear-gradient(#a9d43b, #50872b);
+}
+.workspace .live-controls ol {
+  width: 100%;
+  list-style: decimal;
+  padding-left: 24px;
+}
+@media (max-width: 1000px) {
+  .journal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .journal-grid aside {
+    position: static;
+  }
+}
+@media (max-width: 760px) {
+  .workspace nav .game-btn {
+    flex: 1;
+    padding: 4px;
+    margin: 3px;
+    font-size: 13px;
+    white-space: normal;
+  }
+  .workspace .desk {
+    min-width: 0;
+  }
+  .notices {
+    top: 92px;
+    right: 3vw;
+    width: 94vw;
+  }
+  .notices .camp-notice {
+    font-size: 14px;
+    line-height: 1.3;
+    grid-template-columns: 44px minmax(0, 1fr) 40px;
+  }
+}
+.workspace nav h2 {
+  background-size: 100% 100%;
+  padding: 0.75rem 0.4rem;
+  text-shadow: 0 2px 3px #47260e;
+}
+.chapter-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  line-height: 1.22;
+}
+.chapter-title img {
+  width: clamp(70px, 20%, 124px);
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 3px solid #c19456;
+}
+.chapter-title h2,
+.chapter-title p {
+  margin: 0;
+}
+.workspace .columns > *,
+.journal-grid > * {
+  min-width: 0;
+}
+.workspace .work .journal-tabs button:focus-visible {
+  outline-offset: 3px;
+}
+
+.workspace .desk {
+  min-width: 0;
+}
+.workspace .desk > header {
+  display: flex;
+  gap: 6px 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.workspace .readouts {
+  min-width: 0;
+  flex: 1 1 465px;
+}
+.workspace .desk > header p {
+  margin: 0;
+}
+.workspace .work {
+  min-height: 0;
+  scroll-padding-block: 16px;
+}
+.workspace .journal-grid aside {
+  position: static;
+}
+.workspace .note-box {
+  margin-top: 0;
+}
+.workspace .journal-tabs {
+  margin-bottom: 18px;
+}
+.workspace .work .chapter-title h2 {
+  margin: 0;
+  line-height: 1.22;
+}
+.workspace .work .live-controls {
+  background: #ffe5aa;
+}
+.workspace .game-btn,
+.adventure .journal-tabs button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  line-height: 1.3;
+}
+.workspace .publication {
+  border-top: 1px solid #d4aa76;
+  padding-top: 0.65rem;
+}
+.bulk {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.bulk button {
+  background: #ffdf8f;
+  padding: 6px 12px;
+  border-radius: 14px;
+  border: 1px solid #ae7634;
+}
+.end-prompt {
+  margin: auto;
+  width: min(92vw, 455px);
+  border-radius: 26px;
+  border: 4px solid #8c5127;
+  background: #ffefbf;
+  padding: 24px;
+  text-align: center;
+  color: #573012;
+}
+.end-prompt::backdrop {
+  background: #24162999;
+}
+.end-prompt img {
+  margin: auto;
+}
+.workspace header:has(.danger) {
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .workspace nav {
+    flex-wrap: wrap;
+  }
+  .workspace .desk > header {
+    padding: 0.4rem 0.6rem;
+    gap: 4px;
+  }
+  .workspace .readouts {
+    gap: 3px;
+  }
+  .workspace .readouts > * {
+    padding: 2px 5px;
+  }
+  .workspace .desk > header .danger {
+    margin: 0;
+  }
+}

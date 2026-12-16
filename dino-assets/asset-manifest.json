@@ -1,0 +1,226 @@
+[
+  {
+    "path": "assets/sheets/stages-5-7-and-facilitator-environments.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "source": "a_bright_colorful_high_detail_cartoon_game_backg_39_batch_9.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/stages-1-4-environments.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "source": "a_bright_colorful_highly_detailed_cartoon_landsc_38_batch_8.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/baby-dino-poses.png",
+    "width": 1122,
+    "height": 1402,
+    "mode": "RGBA",
+    "source": "a_clean_png_sticker_sheet_asset_sheet_style_illu_33_batch_3.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/rex-poses.png",
+    "width": 1122,
+    "height": 1402,
+    "mode": "RGBA",
+    "source": "a_clean_png_sticker_sheet_style_illustration_on_a_31_batch_1.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/ptero-poses.png",
+    "width": 1122,
+    "height": 1402,
+    "mode": "RGBA",
+    "source": "a_clean_png_style_illustration_asset_sheet_on_a_tr_36_batch_6.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/stego-poses.png",
+    "width": 1122,
+    "height": 1402,
+    "mode": "RGBA",
+    "source": "a_clean_png_style_sticker_sheet_on_transparent_che_34_batch_4.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/brachio-poses.png",
+    "width": 1122,
+    "height": 1402,
+    "mode": "RGBA",
+    "source": "a_clean_transparent_background_checkerboard_alpha_32_batch_2.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/navigation-environments.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGB",
+    "source": "a_clean_vibrant_high_detail_2d_3d_style_cartoon_37_batch_7.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/combined-ui-props.png",
+    "width": 1122,
+    "height": 1402,
+    "mode": "RGBA",
+    "source": "a_high_resolution_cartoon_dino_camp_game_ui_asse_40_batch_10.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/trico-poses.png",
+    "width": 1122,
+    "height": 1402,
+    "mode": "RGBA",
+    "source": "a_transparent_png_asset_sheet_showing_8_cute_carto_35_batch_5.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/cute_dinosaur_character_sticker_sheet.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "cute_dinosaur_character_sticker_sheet.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/dino_arrival_weather_choice_ui_assets.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "dino_arrival_weather_choice_ui_assets.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/dino_camp_adventure_map.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "source": "dino_camp_adventure_map.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/dino_camp_expression_character_sheet.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "dino_camp_expression_character_sheet.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/dino_camp_facilitator_ui_asset_sheet.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "dino_camp_facilitator_ui_asset_sheet.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/dino_camp_lobby_asset_collection.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "dino_camp_lobby_asset_collection.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/dino_camp_retro_game_ui_set.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "dino_camp_retro_game_ui_set.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/dino_camp_six_row_action_sprite_sheet.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "dino_camp_six_row_action_sprite_sheet.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/dino_camp_ui_asset_collection.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "dino_camp_ui_asset_collection.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/dino_camp_wisdom_and_river_assets.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "dino_camp_wisdom_and_river_assets.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/fossil_hunt_adventure_asset_sheet.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "fossil_hunt_adventure_asset_sheet.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/our_2026_journal_asset_sheet.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "our_2026_journal_asset_sheet.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/prehistoric_tropical_waterfall_valley.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "source": "prehistoric_tropical_waterfall_valley.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/prehistoric_waterfall_valley_paradise.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "source": "prehistoric_waterfall_valley_paradise.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/vibrant_prehistoric_dino_camp_clearing.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "source": "vibrant_prehistoric_dino_camp_clearing.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/vibrant_tropical_dino_camp_entrance.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "source": "vibrant_tropical_dino_camp_entrance.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/volcano_valley_backpack_ui_assets.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "volcano_valley_backpack_ui_assets.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  },
+  {
+    "path": "assets/sheets/whispering_cave_reflection_ui_assets.png",
+    "width": 1448,
+    "height": 1086,
+    "mode": "RGBA",
+    "source": "whispering_cave_reflection_ui_assets.png",
+    "status": "sheet; requires visual review and segmentation where applicable"
+  }
+]
