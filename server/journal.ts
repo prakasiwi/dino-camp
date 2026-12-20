@@ -1,4 +1,4 @@
-import { team, teamIds } from "../src/config/team-members";
+import { team, teamIds } from "../src/config/team-members.js";
 import { createHash, randomInt, randomUUID } from "node:crypto";
 import {
   check,
@@ -7,8 +7,8 @@ import {
   validate,
   type Draft,
   type Values,
-} from "../src/schemas/game";
-import { blank, digest, locked, type PrivateMember, type Room } from "./room";
+} from "../src/schemas/game.js";
+import { checkOwnership, ownership, blank, digest, locked, type PrivateMember, type Room } from "./room.js";
 export function writeEntry(
   r: Room,
   m: PrivateMember,
@@ -26,6 +26,8 @@ export function writeEntry(
   );
   const hash = digest(d.token),
     old = r.responses[hash];
+  if (old) checkOwnership(r, m, d.token);
+  if (legacyRating) checkOwnership(r, m, legacyRating);
   const data = remove ? {} : validate(form, d.data, teamIds);
   if (form.name === "Project Innovation" && !remove && old?.data.url)
     data.url = old.data.url;
@@ -93,6 +95,7 @@ export function writeEntry(
       ? old.dino
       : dinos[randomInt(dinos.length)];
   r.responses[hash] = {
+    ownership: ownership(r, m, d.token),
     kind: d.kind,
     recipientNames,
     replacedMetrics: old?.replacedMetrics,

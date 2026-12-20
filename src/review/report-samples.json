@@ -1,0 +1,633 @@
+{
+  "Archive": {
+    "Session": [
+      {
+        "name": "Synthetic Journal",
+        "edition": "2026",
+        "participants": "3",
+        "phase": "ended",
+        "scope": "Archive"
+      }
+    ],
+    "Catatan Diskusi": [
+      {
+        "stage": "Volcano Valley",
+        "visibility": "Private",
+        "text": "Internal memo"
+      },
+      {
+        "stage": "Tree of Wisdom",
+        "visibility": "Shared",
+        "text": "Bagikan contoh pengujian setiap Jumat."
+      }
+    ],
+    "Completion": [
+      {
+        "nickname": "Synthetic 1",
+        "finished": ""
+      },
+      {
+        "nickname": "Synthetic 2",
+        "finished": ""
+      },
+      {
+        "nickname": "Synthetic 3",
+        "finished": ""
+      }
+    ],
+    "Reviews": [
+      {
+        "stage": "2",
+        "reviewed": "Pending",
+        "changes": "Changed · Requirement"
+      }
+    ],
+    "Sources": [
+      {
+        "stage": "Crossing the River",
+        "kind": "Start",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kategori": "Workload & Capacity",
+        "Deskripsi": "Synthetic Start description"
+      },
+      {
+        "stage": "Volcano Valley",
+        "kind": "Requirement",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kendala": "=1+1\nTést & <b>測試</b> [link](https://example.invalid) updated"
+      },
+      {
+        "stage": "Whispering Cave",
+        "kind": "My Feelings",
+        "author": "Dino ec8121",
+        "identity": "Anonymous",
+        "publication": "Published",
+        "Cerita": "Synthetic My Feelings story"
+      },
+      {
+        "stage": "Volcano Valley",
+        "kind": "Testing Process",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kendala": "Synthetic Testing Process issue"
+      },
+      {
+        "stage": "Whispering Cave",
+        "kind": "My Camp Leader",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Cerita": "Synthetic My Camp Leader story"
+      },
+      {
+        "stage": "Crossing the River",
+        "kind": "My Wish for 2027",
+        "author": "Dino 2d04f3",
+        "identity": "Anonymous",
+        "publication": "Published",
+        "Harapan": "Reserved anonymous"
+      },
+      {
+        "stage": "Crossing the River",
+        "kind": "Keep",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kategori": "Workload & Capacity",
+        "Deskripsi": "Synthetic Keep description"
+      },
+      {
+        "stage": "Fossil Hunt",
+        "kind": "Personal Achievement",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Pencapaian": "Synthetic Personal Achievement achievement"
+      },
+      {
+        "stage": "Volcano Valley",
+        "kind": "Workload",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kendala": "Synthetic Workload issue"
+      },
+      {
+        "stage": "Dino Arrival",
+        "kind": "Weather of Our Journey",
+        "author": "Dino 0d7f61",
+        "identity": "Anonymous",
+        "publication": "Published",
+        "Weather": "Rainy"
+      },
+      {
+        "stage": "Volcano Valley",
+        "kind": "Requirement",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kendala": "Leadership & Support 🌱\nPastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. \nSelesai."
+      },
+      {
+        "stage": "Whispering Cave",
+        "kind": "My Unspoken Stories",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Cerita": "Synthetic My Unspoken Stories story"
+      },
+      {
+        "stage": "Whispering Cave",
+        "kind": "My Safe Space",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Dukungan yang dibutuhkan": "Synthetic My Safe Space story"
+      },
+      {
+        "stage": "Fossil Hunt",
+        "kind": "Dino Appreciation",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Untuk": "Nara Demo, Bima Demo",
+        "Pesan apresiasi": "Synthetic Dino Appreciation message"
+      },
+      {
+        "stage": "Volcano Valley",
+        "kind": "Deadline",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Hidden",
+        "Kendala": "Synthetic Deadline issue"
+      },
+      {
+        "stage": "Fossil Hunt",
+        "kind": "Team Achievement",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Pencapaian tim": "Synthetic Team Achievement achievement"
+      },
+      {
+        "stage": "Fossil Hunt",
+        "kind": "Skill Growth",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Skill": "Synthetic Skill Growth skill"
+      },
+      {
+        "stage": "Volcano Valley",
+        "kind": "Project Pressure",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kendala": "Synthetic Project Pressure issue"
+      },
+      {
+        "stage": "Volcano Valley",
+        "kind": "Support",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kendala": "Synthetic Support issue"
+      },
+      {
+        "stage": "Volcano Valley",
+        "kind": "Others",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kendala": "Synthetic Others issue"
+      },
+      {
+        "stage": "Tree of Wisdom",
+        "kind": "Growth Seed",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Judul": "Synthetic Growth Seed title"
+      },
+      {
+        "stage": "Tree of Wisdom",
+        "kind": "Knowledge Seed",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Judul": "Synthetic Knowledge Seed title",
+        "Kategori": "Test Preparation",
+        "Deskripsi": "Synthetic Knowledge Seed description",
+        "Kesiapan": "Ready to Use"
+      },
+      {
+        "stage": "Volcano Valley",
+        "kind": "Communication",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kendala": "Synthetic Communication issue"
+      },
+      {
+        "stage": "Whispering Cave",
+        "kind": "My Team",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Cerita": "Synthetic My Team story"
+      },
+      {
+        "stage": "Dino Arrival",
+        "kind": "Weather of Our Journey",
+        "author": "Dino 065bc4",
+        "identity": "Anonymous",
+        "publication": "Published",
+        "Weather": "Rainy"
+      },
+      {
+        "stage": "Fossil Hunt",
+        "kind": "Project Innovation",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Judul": "Synthetic Project Innovation title",
+        "Inovasi": "Synthetic Project Innovation explanation"
+      },
+      {
+        "stage": "Crossing the River",
+        "kind": "My Wish for 2027",
+        "author": "Dino 3f49c0",
+        "identity": "Anonymous",
+        "publication": "Hidden",
+        "Harapan": "Never publish this"
+      },
+      {
+        "stage": "Crossing the River",
+        "kind": "My Wish for 2027",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Harapan": "Synthetic My Wish for 2027 wish"
+      },
+      {
+        "stage": "Volcano Valley",
+        "kind": "Technical",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kendala": "Synthetic Technical issue"
+      },
+      {
+        "stage": "Tree of Wisdom",
+        "kind": "Learning Seed",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Topik": "Synthetic Learning Seed topic"
+      },
+      {
+        "stage": "Dino Arrival",
+        "kind": "Weather of Our Journey",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Alasan": "Semua rilis berjalan lancar.",
+        "Weather": "Sunny"
+      },
+      {
+        "stage": "Crossing the River",
+        "kind": "Leave",
+        "author": "Synthetic 1",
+        "identity": "Nickname",
+        "publication": "Published",
+        "Kategori": "Workload & Capacity",
+        "Deskripsi": "Synthetic Leave description"
+      }
+    ],
+    "Preparation": [],
+    "Metrics": [
+      {
+        "stage": "Dino Arrival",
+        "label": "Enjoyment Rating",
+        "n": "3",
+        "average": "3.33"
+      },
+      {
+        "stage": "Whispering Cave",
+        "label": "Rasa aman",
+        "n": "3",
+        "average": "4.00"
+      },
+      {
+        "stage": "Whispering Cave",
+        "label": "Kenyamanan memberi masukan",
+        "n": "3",
+        "average": "4.00"
+      },
+      {
+        "stage": "Whispering Cave",
+        "label": "Merasa didengar",
+        "n": "3",
+        "average": "4.00"
+      },
+      {
+        "stage": "Dino Arrival",
+        "label": "Sunny",
+        "n": "1"
+      },
+      {
+        "stage": "Dino Arrival",
+        "label": "Rainy",
+        "n": "2"
+      }
+    ]
+  },
+  "Journal": {
+    "Ringkasan": [
+      {
+        "camp": "Synthetic Journal",
+        "tahap": "Crossing the River, Volcano Valley, Whispering Cave, Dino Arrival, Tree of Wisdom, Fossil Hunt",
+        "jawaban": "28",
+        "harapan": "2"
+      }
+    ],
+    "Dino Arrival": [
+      {
+        "type": "Weather of Our Journey",
+        "category": "Rainy",
+        "author": "Dino 0d7f61",
+        "dino": "trico",
+        "Weather": "Rainy"
+      },
+      {
+        "type": "Weather of Our Journey",
+        "category": "Rainy",
+        "author": "Dino 065bc4",
+        "dino": "brachio",
+        "Weather": "Rainy"
+      },
+      {
+        "type": "Weather of Our Journey",
+        "category": "Sunny",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Alasan": "Semua rilis berjalan lancar.",
+        "Weather": "Sunny"
+      },
+      {
+        "label": "Enjoyment Rating",
+        "n": "3",
+        "average": "3.33"
+      },
+      {
+        "label": "Rainy",
+        "n": "2"
+      },
+      {
+        "label": "Sunny",
+        "n": "1"
+      }
+    ],
+    "Volcano Valley": [
+      {
+        "type": "Requirement",
+        "category": "Requirement",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kendala": "=1+1\nTést & <b>測試</b> [link](https://example.invalid) updated"
+      },
+      {
+        "type": "Requirement",
+        "category": "Requirement",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kendala": "Leadership & Support 🌱\nPastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. Pastikan setiap skenario memiliki contoh yang dapat diuji. \nSelesai."
+      },
+      {
+        "type": "Testing Process",
+        "category": "Testing Process",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kendala": "Synthetic Testing Process issue"
+      },
+      {
+        "type": "Workload",
+        "category": "Workload",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kendala": "Synthetic Workload issue"
+      },
+      {
+        "type": "Project Pressure",
+        "category": "Project Pressure",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kendala": "Synthetic Project Pressure issue"
+      },
+      {
+        "type": "Support",
+        "category": "Support",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kendala": "Synthetic Support issue"
+      },
+      {
+        "type": "Others",
+        "category": "Others",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kendala": "Synthetic Others issue"
+      },
+      {
+        "type": "Communication",
+        "category": "Communication",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kendala": "Synthetic Communication issue"
+      },
+      {
+        "type": "Technical",
+        "category": "Technical",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kendala": "Synthetic Technical issue"
+      }
+    ],
+    "Whispering Cave": [
+      {
+        "type": "My Feelings",
+        "category": "My Feelings",
+        "author": "Dino ec8121",
+        "dino": "baby-dino",
+        "Cerita": "Synthetic My Feelings story"
+      },
+      {
+        "type": "My Camp Leader",
+        "category": "My Camp Leader",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Cerita": "Synthetic My Camp Leader story"
+      },
+      {
+        "type": "My Unspoken Stories",
+        "category": "My Unspoken Stories",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Cerita": "Synthetic My Unspoken Stories story"
+      },
+      {
+        "type": "My Safe Space",
+        "category": "My Safe Space",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Dukungan yang dibutuhkan": "Synthetic My Safe Space story"
+      },
+      {
+        "type": "My Team",
+        "category": "My Team",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Cerita": "Synthetic My Team story"
+      },
+      {
+        "label": "Rasa aman",
+        "n": "3",
+        "average": "4.00"
+      },
+      {
+        "label": "Kenyamanan memberi masukan",
+        "n": "3",
+        "average": "4.00"
+      },
+      {
+        "label": "Merasa didengar",
+        "n": "3",
+        "average": "4.00"
+      }
+    ],
+    "Fossil Hunt": [
+      {
+        "type": "Personal Achievement",
+        "category": "Personal Achievement",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Pencapaian": "Synthetic Personal Achievement achievement"
+      },
+      {
+        "type": "Dino Appreciation",
+        "category": "Dino Appreciation",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Untuk": "Nara Demo, Bima Demo",
+        "Pesan apresiasi": "Synthetic Dino Appreciation message"
+      },
+      {
+        "type": "Team Achievement",
+        "category": "Team Achievement",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Pencapaian tim": "Synthetic Team Achievement achievement"
+      },
+      {
+        "type": "Skill Growth",
+        "category": "Skill Growth",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Skill": "Synthetic Skill Growth skill"
+      },
+      {
+        "type": "Project Innovation",
+        "category": "Project Innovation",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Judul": "Synthetic Project Innovation title",
+        "Inovasi": "Synthetic Project Innovation explanation"
+      }
+    ],
+    "Tree of Wisdom": [
+      {
+        "type": "Growth Seed",
+        "category": "Growth Seed",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Judul": "Synthetic Growth Seed title"
+      },
+      {
+        "type": "Knowledge Seed",
+        "category": "Knowledge Seed / Test Preparation",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Judul": "Synthetic Knowledge Seed title",
+        "Kategori": "Test Preparation",
+        "Deskripsi": "Synthetic Knowledge Seed description",
+        "Kesiapan": "Ready to Use"
+      },
+      {
+        "type": "Learning Seed",
+        "category": "Learning Seed",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Topik": "Synthetic Learning Seed topic"
+      },
+      {
+        "Hasil Diskusi Bersama": "Bagikan contoh pengujian setiap Jumat."
+      }
+    ],
+    "Crossing the River": [
+      {
+        "type": "Start",
+        "category": "Start",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kategori": "Workload & Capacity",
+        "Deskripsi": "Synthetic Start description"
+      },
+      {
+        "type": "Keep",
+        "category": "Keep",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kategori": "Workload & Capacity",
+        "Deskripsi": "Synthetic Keep description"
+      },
+      {
+        "type": "Leave",
+        "category": "Leave",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Kategori": "Workload & Capacity",
+        "Deskripsi": "Synthetic Leave description"
+      }
+    ],
+    "A Sky Full of Wishes": [
+      {
+        "type": "My Wish for 2027",
+        "category": "My Wish for 2027",
+        "author": "Dino 2d04f3",
+        "dino": "rex",
+        "Harapan": "Reserved anonymous"
+      },
+      {
+        "type": "My Wish for 2027",
+        "category": "My Wish for 2027",
+        "author": "Synthetic 1",
+        "dino": "rex",
+        "Harapan": "Synthetic My Wish for 2027 wish"
+      }
+    ],
+    "Session": [
+      {
+        "name": "Synthetic Journal",
+        "edition": "2026",
+        "participants": "3",
+        "phase": "ended",
+        "scope": "Journal"
+      }
+    ]
+  }
+}

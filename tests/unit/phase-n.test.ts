@@ -1,6 +1,6 @@
 import { it, expect } from "vitest";
 import { randomBytes } from "node:crypto";
-import { createRoom, digest } from "../../server/room";
+import { createRoom, digest, ownership } from "../../server/room";
 import { execute } from "../../server/camp";
 import { scopedReport } from "../../server/report";
 import { fixture } from "../../src/review/fixtures";
@@ -78,6 +78,7 @@ it("counts one rating per participant and metric, preserving separate legacy rat
   r.members.one.issued.push(legacy);
   const legacyRating = randomBytes(32).toString("hex");
   r.responses[digest(legacyRating)] = {
+    ownership: ownership(r, r.members.one, legacyRating),
     kind: legacy,
     data: { workload: "1", help: "5" },
     revision: 1,

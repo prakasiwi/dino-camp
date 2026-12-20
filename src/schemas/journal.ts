@@ -1,4 +1,4 @@
-import { forms, stages, weather, type Entry, type Values } from "./game";
+import { forms, stages, weather, type Entry, type Values } from "./game.js";
 export const titles = [...stages.slice(1, 7), "A Sky Full of Wishes"];
 export const subtitles = [
   "Weather of Our Journey",

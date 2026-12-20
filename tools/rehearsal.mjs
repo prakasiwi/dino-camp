@@ -1,14 +1,11 @@
 import { randomBytes } from "node:crypto";
-import { createServer, loadEnv } from "vite";
-if (loadEnv("development", process.cwd(), "VITE_").VITE_SUPABASE_URL) {
-  throw Error(
-    "Rehearsal needs an empty VITE_SUPABASE_URL. Use npm run dev to connect to Supabase.",
-  );
-}
+import { createServer } from "vite";
 const provided = process.env.CAMP_REHEARSAL_PASSWORD;
 const password = provided || randomBytes(16).toString("hex");
 process.env.CAMP_REHEARSAL_PASSWORD = password;
 const server = await createServer({
+  mode: "rehearsal",
+  envFile: false,
   server: { host: "127.0.0.1", port: 5173, strictPort: true },
 });
 await server.listen();

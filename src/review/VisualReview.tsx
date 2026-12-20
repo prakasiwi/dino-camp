@@ -5,7 +5,7 @@ import { Director } from "../features/Director";
 import { Notice, Announcements } from "../features/Announcement";
 import { useEffect, useState } from "react";
 import { Room } from "../app/App";
-import { Camps, Join, Login, type Run } from "../features/Rooms";
+import { Camps, Join, Login, WelcomeBack, type Run } from "../features/Rooms";
 import { Landing } from "../game/scenes/Landing";
 import type { Asset } from "../game/scenes/layout";
 import { GameScene } from "../game/shared/scene";
@@ -187,7 +187,7 @@ export function Screen({ assets, name, go }: Props) {
   };
   if (name === "Landing Page")
     return <Landing assets={assets} onStart={() => go("Join Camp")} />;
-  const join = name === "Join Camp" || name === "Choose Your Dino";
+  const join = name === "Join Camp" || name === "Choose Your Dino" || name === "Welcome Back";
   const admin = name === "Camp Master Login" || name === "Camp Management";
   return (
     <DeviceContext.Provider value={device}>
@@ -231,6 +231,15 @@ export function Screen({ assets, name, go }: Props) {
               />
             </Announcements>
           </>
+        ) : name === "Welcome Back" ? (
+          <WelcomeBack
+            member={{
+              roomId: v.id, camp: v.config.name, code: v.code, stage: 7,
+              name: v.members[2].name, dino: v.members[2].dino, completed: false,
+            }}
+            run={async () => { go("Reserved Wishes"); return {}; }}
+            back={() => go("Landing Page")}
+          />
         ) : join ? (
           <Join
             initial="DEMO"

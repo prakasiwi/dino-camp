@@ -11,7 +11,7 @@ const areas = ["Game Control", "Retro Journal", "Reports & Export"];
 import { GameButton as B } from "../game/shared/scene";
 import { stages, tabs } from "../schemas/game";
 import type { PlayProps } from "./Rooms";
-import { download, markdown } from "./export";
+import { ReportPanel } from "./ReportPreview";
 export function Director({
   v,
   run,
@@ -294,8 +294,8 @@ export function Director({
                     </h3>
                     <p>
                       {scope === "Journal"
-                        ? "Shareable · Ringkasan dan hasil yang dibagikan"
-                        : "Private · Termasuk catatan pribadi. Jangan dibagikan."}
+                        ? "Shareable · Dokumentasi lengkap hasil retrospective yang telah dipublikasikan."
+                        : "Private · Dokumentasi lengkap, termasuk jawaban tersembunyi dan catatan pribadi fasilitator. Jangan dibagikan."}
                     </p>
                     <B
                       disabled={
@@ -337,50 +337,19 @@ export function Director({
                 ))}
               </div>
               {preview && previewVersion === v.version && (
-                <>
-                  <h3>
-                    {previewScope === "Archive"
-                      ? "Private · Facilitator Archive"
-                      : "Shareable · Published Journal"}
-                  </h3>
-                  <pre
-                    style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}
-                  >
-                    {markdown(preview)}
-                  </pre>
-                  {["Markdown", "Excel", "PDF"].map((format) => (
-                    <B
-                      key={format}
-                      onClick={async () => {
-                        const latest = await run({
-                          op: "export",
-                          value: previewScope,
-                          confirm: true,
-                          refs: [
-                            ...tabs,
-                            "Discussion",
-                            "Voting",
-                            "Action Plan",
-                          ],
-                        });
-                        if (!latest?.report) return;
-                        if (
-                          JSON.stringify(latest.report) !==
-                          JSON.stringify(preview)
-                        ) {
-                          show(undefined);
-                          alert(
-                            "Hasil berubah. Periksa pratinjau terbaru dahulu.",
-                          );
-                          return;
-                        }
-                        download(format, latest.report);
-                      }}
-                    >
-                      Export {format}
-                    </B>
-                  ))}
-                </>
+                <ReportPanel key={previewScope} data={preview} verify={async () => {
+                  const latest = await run({
+                    op: "export", value: previewScope, confirm: true,
+                    refs: [...tabs, "Discussion", "Voting", "Action Plan"],
+                  });
+                  if (!latest?.report) return false;
+                  if (JSON.stringify(latest.report) !== JSON.stringify(preview)) {
+                    show(undefined);
+                    alert("Hasil berubah. Periksa pratinjau terbaru dahulu.");
+                    return false;
+                  }
+                  return true;
+                }}/>
               )}
             </>
           )}

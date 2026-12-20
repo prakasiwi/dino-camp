@@ -50,6 +50,9 @@ export const screens = [
   "Campfire Journal",
   "Announcement Short",
   "Announcement Long",
+  "Welcome Back",
+  "Reserved Wishes",
+  "Mixed River",
 ];
 export const slug = (s: string) => s.toLowerCase().replaceAll(" ", "-");
 const sample = (id: string, kind: string, data: Values): Entry => ({
@@ -121,6 +124,18 @@ const publicEntries = [
   }),
 ];
 export function fixture(name: string): View {
+  if (name === "Reserved Wishes" || name === "Mixed River") {
+    return {
+      ...fixture("Campfire Journal"),
+      tab: 5, opened: [0, 5], wishesPending: true,
+      entries: name === "Mixed River" ? [sample("pair", "Keep", {
+        category: "QA Process", description: "Pair testing bersama tim.",
+      })] : [],
+      notes: name === "Mixed River" ? {
+        6: { text: "Jadwalkan sesi bersama.", revision: 1, shared: true },
+      } : {},
+    };
+  }
   if (name === "Long Categories") {
     const v = fixture("Retro Journal");
     return {

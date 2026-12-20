@@ -73,6 +73,28 @@ try {
   await press(guest, "I'm Ready");
   await button(guest, "Ready!").waitFor();
   await shot(guest, "lobby");
+  const tab = await guest.context().newPage();
+  await tab.goto(base);
+  await button(tab, "Ready!").waitFor();
+  await press(tab, "Leave Camp");
+  await button(tab, "Start Adventure").waitFor();
+  await host.getByText("1/1 online", {exact:true}).waitFor();
+  await tab.close();
+  await press(guest, "Leave Camp");
+  await host.getByText("0/1 online", {exact:true}).waitFor({timeout:6000});
+  for (const action of ["Back to Landing Page", "Continue Adventure"]) {
+    await press(guest, "Start Adventure");
+    await guest.getByLabel("Room code").fill(code);
+    await press(guest, "Continue");
+    await guest.getByRole("heading", { name: "Welcome Back!" }).waitFor();
+    await guest.getByText("Demo QA", { exact: true }).waitFor();
+    assert.equal(await guest.getByLabel("Nickname").count(), 0);
+    if (action === "Continue Adventure") await shot(guest, "welcome-back");
+    await press(guest, action);
+  }
+  await button(guest, "Ready!").waitFor();
+  await guest.reload();
+  await button(guest, "Ready!").waitFor();
   for (const [i, page] of others.entries()) {
     await page.goto(base + "/?camp=" + code);
     await press(page, "Continue");
@@ -85,6 +107,14 @@ try {
   await shot(host, "workspace");
   await press(guest, "Wave");
   await press(guest, "Wave");
+  // Deliver a bounded synthetic outage without affecting the other contexts.
+  const cutoff = route => route.fulfill({status:200, body:"synthetic interrupted JSON"});
+  await guest.route("**/api/camp", cutoff);
+  await guest.getByText(/Koneksi terputus/).waitFor();
+  await guest.unroute("**/api/camp", cutoff);
+  await guest.evaluate(() => window.dispatchEvent(new Event("online")));
+  await guest.getByText(/Koneksi terputus/).waitFor({state:"hidden"});
+  await button(guest,"Ready!").waitFor();
   await host.getByLabel("Announcement").fill("Synthetic welcome");
   await press(host, "Announce");
   await guest.getByRole("button", { name: "Dismiss announcement" }).click();
@@ -102,6 +132,16 @@ try {
     await guest.getByRole("heading", { name: stage, exact: true }).waitFor();
     await shot(guest, "stage-" + (i + 1));
     if (i === 6) break;
+    if (i === 0) {
+      const clocks = await Promise.all(players.map(async p => {
+        const value = await p.getByRole("timer").innerText();
+        const [m,s] = value.split(":").map(Number);
+        return m*60+s;
+      }));
+      const drift = Math.max(...clocks)-Math.min(...clocks);
+      console.log("Observed timer spread (seconds)",drift);
+      assert(drift<=2);
+    }
     if (i === 3) {
       await press(host, "Retro Journal");
       await press(host, "Volcano Valley");
@@ -248,7 +288,11 @@ try {
   assert.equal(await guest.getByText("Updated private learning").count(), 0);
   await press(guest, "Crossing the River");
   if (!process.env.NO_WISHES) {
-    await press(host, "Tampilkan semua");
+    await press(host, "Crossing the River");
+    await press(host, "Tampilkan semua saat penutupan");
+    await guest.getByText("Akan dibuka saat End Adventure.").waitFor();
+    assert.equal(await guest.getByText("Belum ada hasil yang ditampilkan.").count(), 0);
+    await shot(guest, "reserved-wishes");
     await host.locator(".publication input:checked").first().waitFor();
   }
   assert.equal(await guest.getByText(/Example 5/).count(), 0);
@@ -274,21 +318,59 @@ try {
   await guest.locator(".finale").waitFor();
   await press(host, "Lihat Hasil Retrospective");
   await press(host, "Reports & Export");
+  const snapshot=host.waitForResponse(r=>r.url().includes("/api/camp") && r.request().postDataJSON()?.op==="export");
   await press(host, "Preview Published Journal");
+  const reportSnapshot=(await (await snapshot).json()).report;
+  const page = host.locator(".camp-report:visible");
+  await page.waitFor();
+  const preview = await page.textContent();
+  const headings = await page.locator("h3").allTextContents();
   for (const mode of ["Markdown", "Excel"]) {
     const [file] = await Promise.all([
       host.waitForEvent("download"),
       press(host, "Export " + mode),
     ]);
+    assert.equal(file.suggestedFilename(),mode==="Excel"?"Dino-Camp.xml":"Dino-Camp.md");
     const stream = await file.createReadStream();
-    let output = "";
-    for await (const part of stream) output += part;
+    const parts=[];
+    for await (const part of stream) parts.push(part);
+    const output=Buffer.concat(parts).toString("utf8");
+    if(mode==="Markdown") {
+      assert.deepEqual(output.split("\n").filter(line=>line.startsWith("## ")).map(line=>line.slice(3)),headings);
+      assert.equal(output,await host.evaluate(async data=>(await import("/src/features/export.ts")).markdown(data),reportSnapshot));
+    }
+    else {
+      assert(await host.evaluate(text=>{
+        const doc=new DOMParser().parseFromString(text,"application/xml");
+        const cells=Array.from(doc.getElementsByTagName("Data"));
+        return !doc.querySelector("parsererror") && cells.length>0 &&
+          cells.every(cell=>cell.getAttribute("ss:Type")==="String") &&
+          !text.includes("ss:Formula");
+      },output));
+    }
     assert(
       !output.includes("Private memo") &&
         (output.match(/Example 2 guest/g) ?? []).length === 1 &&
         output.includes("Deadline"),
     );
   }
+  // Keep the exact print section for Chromium PDF rendering without a system dialog.
+  await host.evaluate(()=>{
+    window.print=()=>{
+      const section=document.querySelector(".print-journal").cloneNode(true);
+      section.id="synthetic-print";
+      document.body.append(section);
+    };
+  });
+  await press(host,"Export PDF");
+  const print=host.locator("#synthetic-print");
+  await print.waitFor({state:"attached"});
+  const paper=await print.textContent();
+  assert.equal(paper,preview);
+  assert(paper.includes("Deadline") && !paper.includes("Private memo"));
+  const pdf=await host.pdf({format:"A4"});
+  assert.equal(pdf.subarray(0,5).toString(),"%PDF-");
+  await print.evaluate(node=>node.remove());
   await press(host, "Preview Facilitator Archive");
   await host
     .getByText(/Private memo/)

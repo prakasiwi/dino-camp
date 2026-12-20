@@ -1,35 +1,38 @@
-import { visible as permitted, publicMetrics } from "./publication";
-import { groups, fields, label, titles } from "../src/schemas/journal";
-import { tabs, type Values } from "../src/schemas/game";
-import { tabOf, type Room } from "./room";
-export function report(r: Room, sections: string[], personal: boolean) {
+import { visible as permitted, publicMetrics } from "./publication.js";
+import { groups, fields, label, titles } from "../src/schemas/journal.js";
+import { forms, tabs, type Values } from "../src/schemas/game.js";
+import { tabOf, type Room } from "./room.js";
+export function report(r: Room, sections: string[], personal: boolean, archive = false) {
   const out: Record<string, Values[]> = {};
   const add = (key: string, value: Values) => {
     if (sections.includes(key)) (out[key] ??= []).push(value);
   };
   const visible = r.snapshot.filter((e) => permitted(r, e));
-  tabs.forEach((key, tab) => {
-    if ((!personal && tab === 2) || tab === 6) return;
-    for (const [category, items] of groups(visible, tab))
-      for (const e of items) {
-        if (!personal && tabOf(e) === 6) continue;
-        add(tabOf(e) === 6 ? tabs[6] : key, {
-          type: e.kind,
-          category,
-          author: e.author,
-          dino: e.dino,
-          ...Object.fromEntries(
-            fields(
-              e.kind,
-              e.weather ? { ...e.data, weather: e.weather } : e.data,
+  // Archive has its own complete Sources and Metrics sections below.
+  if (!archive) {
+    tabs.forEach((key, tab) => {
+      if ((!personal && tab === 2) || tab === 6) return;
+      for (const [category, items] of groups(visible, tab))
+        for (const e of items) {
+          if (!personal && tabOf(e) === 6) continue;
+          add(tabOf(e) === 6 ? tabs[6] : key, {
+            type: e.kind,
+            category,
+            author: e.author,
+            dino: e.dino,
+            ...Object.fromEntries(
+              fields(
+                e.kind,
+                e.weather ? { ...e.data, weather: e.weather } : e.data,
+              ),
             ),
-          ),
-        });
-      }
-  });
-  for (const { tab, ...row } of publicMetrics(r))
-    if (r.opened.includes(Number(tab)) && (personal || tab !== "2"))
-      add(tabs[Number(tab)], { ...row, label: label(row.label) || row.label });
+          });
+        }
+    });
+    for (const { tab, ...row } of publicMetrics(r))
+      if (r.opened.includes(Number(tab)) && (personal || tab !== "2"))
+        add(tabs[Number(tab)], { ...row, label: label(row.label) || row.label });
+  }
   for (const item of r.records) {
     if (item.refs.some((id) => !visible.some((e) => e.id === id))) continue;
     if (
@@ -81,6 +84,7 @@ export function scopedReport(
       (s) => scope !== "Summary" || !["Wishes", "Personal"].includes(s),
     ),
     personal,
+    archive,
   );
   out.Session = [
     {
@@ -119,6 +123,7 @@ export function scopedReport(
         text: note.text,
       });
     else if (
+      (personal || tab !== 2) &&
       note.shared &&
       r.opened.includes(tab) &&
       sections.includes(tabs[tab])
@@ -133,12 +138,16 @@ export function scopedReport(
     out.Reviews = Object.entries(r.prep?.reviews ?? {}).map(([stage, x]) => ({
       stage,
       reviewed: x.at ? new Date(x.at).toISOString() : "Pending",
-      changes: x.changes.join(", "),
+      changes: x.changes.map(change => change.replace(/ · [0-9a-f]{6}$/i, "")).join(", "),
     }));
     out.Sources = r.snapshot.map((e) => ({
+      stage: titles[(forms.find(f => f.name === e.kind)?.stage ?? 1) - 1],
       kind: e.kind,
       author: e.author,
-      visibility: e.shared ? "Share" : "Anonymous",
+      identity: e.shared ? "Nickname" : "Anonymous",
+      publication: permitted(r, e)
+        ? "Published"
+        : (r.selected ?? r.revealed).includes(e.id) ? "Selected" : "Hidden",
       ...Object.fromEntries(
         fields(e.kind, e.weather ? { ...e.data, weather: e.weather } : e.data),
       ),
@@ -153,14 +162,16 @@ export function scopedReport(
     }));
   }
   if (scope === "Journal") {
-    const selected = r.snapshot.filter((e) => permitted(r, e));
+    // Count only response rows actually present in the authorized export.
+    const count = (section: string) =>
+      (out[section] ?? []).filter(row => row.type && row.author).length;
     return {
       Ringkasan: [
         {
           camp: r.config.name,
-          tahap: r.opened.map((i) => titles[i]).join(", "),
-          jawaban: String(selected.filter((e) => tabOf(e) !== 6).length),
-          harapan: String(selected.filter((e) => tabOf(e) === 6).length),
+          tahap: r.opened.filter(i => sections.includes(tabs[i]) && (personal || i !== 2)).map((i) => titles[i]).join(", "),
+          jawaban: String(tabs.slice(0,6).reduce((total,key) => total + count(key),0)),
+          harapan: String(count(tabs[6])),
         },
       ],
       ...Object.fromEntries(
@@ -171,7 +182,7 @@ export function scopedReport(
       ),
     };
   }
-  if (archive) out.Metrics = r.metrics.map((m) => ({ ...m }));
+  if (archive) out.Metrics = r.metrics.map(({tab, ...m}) => ({ stage: titles[Number(tab)], ...m, label: label(m.label) || m.label }));
   return Object.fromEntries(
     Object.entries(out).map(([key, rows]) => [
       titles[tabs.indexOf(key)] ?? key,

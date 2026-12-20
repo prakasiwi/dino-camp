@@ -1,4 +1,4 @@
-import type { Entry } from "./game";
+import type { Entry } from "./game.js";
 export type Ending = {
   id: string;
   start: number;

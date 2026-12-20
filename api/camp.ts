@@ -1,8 +1,10 @@
+import { createHash } from "node:crypto";
+import { canJoin, roomCode } from "../server/room.js";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { authenticate, database } from "../server/supabase";
-import { dispatch, type Store } from "../server/service";
-import { check, type Command } from "../src/schemas/game";
-import type { Actor } from "../server/room";
+import { authenticate, database } from "../server/supabase.js";
+import { dispatch, type Store } from "../server/service.js";
+import { check, type Command } from "../src/schemas/game.js";
+import type { Actor } from "../server/room.js";
 export async function handle(
   req: IncomingMessage & { body?: Command },
   res: ServerResponse,
@@ -14,10 +16,8 @@ export async function handle(
   try {
     check(
       req.method === "POST" &&
-        req.headers.authorization?.startsWith("Bearer ") &&
         req.headers["content-type"]?.startsWith("application/json"),
     );
-    const actor = await auth(req.headers.authorization!.slice(7));
     let c = req.body;
     if (!c) {
       let text = "";
@@ -29,6 +29,18 @@ export async function handle(
       c = JSON.parse(text);
     }
     check(c && JSON.stringify(c).length <= 32000);
+    if (c.op === "check" && !req.headers.authorization && store === database) {
+      const peer = process.env.VERCEL ? req.headers["x-vercel-forwarded-for"] : req.socket.remoteAddress;
+      const bucket = createHash("sha256").update(String(peer ?? "unknown")).digest("hex");
+      check(await store.limit("preview:" + bucket, 20), "Terlalu banyak percobaan");
+      const row = await store.load(roomCode(c.code));
+      check(row, "Camp tidak tersedia");
+      canJoin(row.body);
+      res.end("{}");
+      return;
+    }
+    check(req.headers.authorization?.startsWith("Bearer "));
+    const actor = await auth(req.headers.authorization!.slice(7));
     res.end(JSON.stringify(await dispatch(store, actor, c)));
   } catch (error) {
     res.statusCode = 400;

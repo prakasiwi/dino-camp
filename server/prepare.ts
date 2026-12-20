@@ -1,4 +1,4 @@
-import { improvementSource } from "../src/schemas/journal";
+import { improvementSource } from "../src/schemas/journal.js";
 import { z } from "zod";
 const material = z.object({
   title: z.string().trim().min(1).max(180),
@@ -17,8 +17,8 @@ import {
   type Command,
   type Values,
   type RecordItem,
-} from "../src/schemas/game";
-import { blank, tabOf, type Room } from "./room";
+} from "../src/schemas/game.js";
+import { blank, tabOf, type Room } from "./room.js";
 
 export const privateOps = ["record", "remove", "reviewed", "withhold", "first"];
 export function prepare(r: Room, c: Command, now: number) {

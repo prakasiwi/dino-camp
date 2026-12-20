@@ -14,3 +14,10 @@ prototypes
 docs
 tools
 tests
+supabase/
+.supabase/
+.pgpass
+.q2-evidence/
+
+.vercel/
+public/references/

@@ -1,6 +1,6 @@
-import { check, type Command, type Entry } from "../src/schemas/game";
-import { groups } from "../src/schemas/journal";
-import { blank, tabOf, type Room } from "./room";
+import { check, type Command, type Entry } from "../src/schemas/game.js";
+import { groups } from "../src/schemas/journal.js";
+import { blank, tabOf, type Room } from "./room.js";
 
 export function selection(r: Room) {
   return (r.selected ??= [...r.revealed]);
@@ -11,6 +11,11 @@ export function visible(r: Room, e: Entry) {
     r.revealed.includes(e.id) &&
     (tab === 6 ? !!r.ending || r.phase === "ended" : r.opened.includes(tab))
   );
+}
+export function wishesPending(r: Room) {
+  if (r.stage !== 7 || !r.opened.includes(5) || r.ending || r.phase === "ended") return false;
+  const selected = new Set(r.selected ?? r.revealed);
+  return r.snapshot.some(e => tabOf(e) === 6 && selected.has(e.id));
 }
 export function publishSelections(r: Room) {
   const selected = new Set(selection(r));
@@ -43,6 +48,7 @@ export function selectResponses(r: Room, c: Command) {
       groups(entries, stage - 1).find(([name]) => name === c.value)?.[1] ?? [];
   }
   check(items.length);
+  const reserved = wishesPending(r);
   const selected = new Set(selection(r));
   for (const item of items)
     if (c.shared) selected.add(item.id);
@@ -51,7 +57,7 @@ export function selectResponses(r: Room, c: Command) {
   p.revision++;
   const before = r.revealed.join();
   publishSelections(r);
-  if (before !== r.revealed.join()) r.version++;
+  if (before !== r.revealed.join() || reserved !== wishesPending(r)) r.version++;
 }
 export function publicMetrics(r: Room) {
   const rows = r.metrics.filter(

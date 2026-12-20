@@ -4,7 +4,7 @@ import { Ending } from "../features/Ending";
 import { useJourney } from "../features/useJourney";
 import { SceneDino } from "../game/characters/SceneDino";
 import { motion } from "motion/react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Landing } from "../game/scenes/Landing";
 import type { Asset } from "../game/scenes/layout";
 import {
@@ -26,19 +26,25 @@ import {
   call,
   director,
   hasSession,
+  forgetRoomRoute,
   logout,
   subscribe,
   local,
 } from "../services/session";
 import { Join, Camps, Login, Lobby, type Run } from "../features/Rooms";
 import { AdventureMap, Travel, Rewards } from "../features/Adventure";
-import { Director } from "../features/Director";
+import { newest } from "../services/sync";
 import { Journal } from "../features/Journal";
 import { Recap } from "../features/Recap";
 import "./adventure.css";
 
 import { useDevice } from "../services/device";
 import { Notice, Announcements } from "../features/Announcement";
+
+// Static rendering has no browser to resolve a Suspense boundary.
+const Director = import.meta.env.SSR
+  ? (await import("../features/Director")).Director
+  : lazy(async () => ({ default: (await import("../features/Director")).Director }));
 export function Room({
   initialPanel,
   skipTravel = false,
@@ -199,7 +205,9 @@ export function Room({
             <Recap v={{ ...v, owner: false, prep: undefined }} run={run} />
           </GamePanel>
         ) : v.owner ? (
-          <Director v={v} run={run} initialArea={manage ? 2 : undefined} />
+          <Suspense fallback={<span role="status">Memuat Camp…</span>}>
+            <Director v={v} run={run} initialArea={manage ? 2 : undefined} />
+          </Suspense>
         ) : traveling ? (
           <Travel
             v={v}
@@ -284,15 +292,18 @@ export function App({ assets }: { assets: Asset[] }) {
   const disconnected = useRef(false);
   const seq = useRef(0);
   const last = useRef(0);
+  const lease = useRef("");
   const scope = useRef(0);
   const editing = useRef(false);
   const leave = useCallback(() => {
     audio.stop();
     scope.current++;
+    lease.current = "";
     setCode("");
-    localStorage.removeItem(prefix + ":room");
+    forgetRoomRoute();
     set(undefined);
     enter(true);
+    disconnected.current = false;
     connection(false);
   }, []);
   const run: Run = useCallback(
@@ -321,7 +332,10 @@ export function App({ assets }: { assets: Asset[] }) {
       const serial = ++seq.current,
         screen = scope.current;
       try {
+        const tab = !director && ["join","continueCamp","ping"].includes(c.op)
+          ? (lease.current ||= crypto.randomUUID().replaceAll("-", "")) : undefined;
         const result = await call({
+          connection: tab,
           code: camp,
           roomId: v?.id,
           version: v?.version,
@@ -337,17 +351,9 @@ export function App({ assets }: { assets: Asset[] }) {
         if (c.op === "end") audio.cue("confirm");
         if (result.view) {
           const next = result.view;
-          if (serial > last.current) {
-            last.current = serial;
-            set((prev) =>
-              prev?.id === next.id &&
-              (prev.version > next.version ||
-                (prev.version === next.version &&
-                  ((prev.prep?.revision ?? 0) > (next.prep?.revision ?? 0) ||
-                    prev.now > next.now)))
-                ? prev
-                : next,
-            );
+          if (serial > last.current || (v?.id === next.id && next.version > v.version)) {
+            last.current = Math.max(last.current, serial);
+            set((prev) => newest(prev,next));
             setCode(next.code);
             localStorage.setItem(prefix + ":room", next.code);
             if (disconnected.current) {
@@ -362,7 +368,9 @@ export function App({ assets }: { assets: Asset[] }) {
         return result;
       } catch (e) {
         if (!poll) audio.cue("warning");
-        const msg = (e as Error).message;
+        const msg = e instanceof TypeError || (e as Error).name === "TimeoutError"
+          ? "Koneksi terputus. Periksa hasil terakhir sebelum mencoba lagi."
+          : (e as Error).message;
         if (screen !== scope.current) return;
         if (c.op === "react" && msg.startsWith("Terlalu banyak")) return;
         if (msg === "Sesi berakhir" || msg.startsWith("Sesi gagal")) {
@@ -418,22 +426,47 @@ export function App({ assets }: { assets: Asset[] }) {
       }
     };
     if (!id) void refresh();
-    const unsub = id ? subscribe(id, refresh) : undefined;
+    // Coalesce bursts without postponing reconciliation indefinitely.
+    let tick: number | undefined;
+    const unsub = id ? subscribe(id, () => {
+      tick ??= window.setTimeout(() => {
+        tick = undefined;
+        void refresh();
+      }, 80);
+    }) : undefined;
     const sync = setInterval(
       refresh,
       local ? (v?.stage === 0 ? 550 : 1200) : 4500,
     );
+    if (heartbeat && !lease.current) void latestRun.current({ op: "ping" });
     const beat = heartbeat
       ? setInterval(() => void latestRun.current({ op: "ping" }), 12000)
       : undefined;
-    window.addEventListener("online", refresh);
+    const reconnect = () => {
+      if (heartbeat) void latestRun.current({ op: "ping" });
+      void refresh();
+    };
+    const hide = () => {
+      if (!heartbeat || !lease.current) return;
+      void call({op:"leave",code:camp,roomId:id,connection:lease.current}).catch(() => {});
+      lease.current = "";
+    };
+    const restore = (event: PageTransitionEvent) => {
+      if (event.persisted) reconnect();
+    };
+    window.addEventListener("pagehide", hide);
+    window.addEventListener("pageshow", restore);
+    window.addEventListener("online", reconnect);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       closed = true;
       unsub?.();
+      clearTimeout(tick);
       clearInterval(sync);
       clearInterval(beat);
-      window.removeEventListener("online", refresh);
+      window.removeEventListener("online", reconnect);
+      window.removeEventListener("pagehide", hide);
+      window.removeEventListener("pageshow", restore);
       document.removeEventListener("visibilitychange", refresh);
     };
   }, [camp, id, heartbeat, v?.stage]);
@@ -467,9 +500,17 @@ export function App({ assets }: { assets: Asset[] }) {
           v={v}
           run={run}
           leave={() => {
+            if (!director && lease.current) {
+              // Capture the room and lease before navigation tears down timers.
+              void call({op:"leave",code:v.code,roomId:v.id,connection:lease.current})
+                .catch(() => { /* Offline clients expire via heartbeat. */ });
+            }
             history.replaceState(null, "", director ? "/facilitator" : "/");
-            if (!director) logout();
             leave();
+            if (!director) {
+              enter(false);
+              tell("");
+            }
           }}
         />
       ) : camp ? (

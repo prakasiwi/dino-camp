@@ -1,0 +1,7 @@
+# Anonymous sharing
+
+Nickname remains the draft default. Anonymously uses a random Dino alias and independently chosen species. Changing attribution rotates the public source ID. Anonymous Auth is a technical guest credential and has no bearing on this choice.
+
+The private response map key is SHA-256 of the 256-bit device capability. New writes also store a SHA-256 digest of the room ID, internal member ID and capability in a canonical JSON array. Own, save, withdraw, legacy metric replacement and completion validate the binding. No raw capability persists server-side. Q.2.1 rejects missing, empty or mismatched ownership proofs even when the capability is known. Only new submissions can establish the binding. The owner confirmed no historical rooms or Auth accounts at initial inspection. Rehearsal starts with an empty memory store and uses the same checks. Legacy rating formats still work with a valid proof. No local journal, browser data or database record was rewritten.
+
+Owner snapshots omit Auth IDs, proof fields and individual ratings. Participants see opened stages and selected entries, shared notes for opened stages and authorized ending wishes. Journal export follows publication. Archive is owner-only and may include private notes and hidden content. Only invalidation counters travel through Realtime. Local browser storage, privileged administrators, old exports, free text and inference in small groups remain privacy limits. No absolute anonymity guarantee.

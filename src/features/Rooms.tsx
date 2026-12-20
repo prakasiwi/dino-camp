@@ -11,6 +11,8 @@ import {
 } from "../game/shared/scene";
 import {
   dinos,
+  stages,
+  type Recovery,
   type Summary,
   type Config,
   type Command,
@@ -66,6 +68,37 @@ export function Identity({ run, v }: { run: Run; v?: View }) {
     </form>
   );
 }
+export function WelcomeBack({ member, run, back }: {
+  member: Recovery;
+  run: Run;
+  back: () => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <GamePanel>
+      <WoodenSign>Welcome Back!</WoodenSign>
+      <DinoCharacter id={member.dino} />
+      <h2>{member.name}</h2>
+      <p>{member.completed
+        ? "Petualangan sudah selesai. Mari kembali ke api unggun."
+        : "Petualanganmu belum selesai."}</p>
+      <dl className="return-camp">
+        <dt>Camp</dt><dd>{member.camp}</dd>
+        <dt>Room Code</dt><dd>{member.code}</dd>
+        <dt>Current Stage</dt><dd>{stages[member.stage]}</dd>
+      </dl>
+      <B className="green" disabled={busy} onClick={async () => {
+        setBusy(true);
+        try {
+          await run({ op: "continueCamp", code: member.code, roomId: member.roomId });
+        } finally {
+          setBusy(false);
+        }
+      }}>Continue Adventure</B>
+      <B disabled={busy} onClick={back}>Back to Landing Page</B>
+    </GamePanel>
+  );
+}
 export function Join({
   chooseFirst = false,
   run,
@@ -79,6 +112,9 @@ export function Join({
 }) {
   const [code, set] = useState(initial),
     [chosen, choose] = useState(chooseFirst);
+  const [member, recover] = useState<Recovery>();
+  const [checking, setChecking] = useState(false);
+  if (member) return <WelcomeBack member={member} run={run} back={back} />;
   return (
     <GamePanel>
       {chosen ? (
@@ -87,7 +123,15 @@ export function Join({
         <form
           onSubmit={async (e) => {
             e.preventDefault();
-            if (await run({ op: "check", code })) choose(true);
+            if (checking) return;
+            setChecking(true);
+            try {
+              const result = await run({ op: "check", code });
+              if (result?.recovery) recover(result.recovery);
+              else if (result) choose(true);
+            } finally {
+              setChecking(false);
+            }
           }}
         >
           <WoodenSign>Join Camp</WoodenSign>
@@ -97,6 +141,7 @@ export function Join({
             <input
               autoComplete="off"
               className="room-code"
+              readOnly={checking}
               value={code}
               onChange={(e) => set(e.target.value.toUpperCase())}
               pattern="[A-Z0-9]{4}"
@@ -105,7 +150,7 @@ export function Join({
               placeholder="AB12"
             />
           </label>
-          <B type="submit" className="green">
+          <B type="submit" className="green" disabled={checking}>
             Continue
           </B>
         </form>
@@ -124,6 +169,7 @@ export function Login({
   error: (s: string) => void;
 }) {
   const [visible, show] = useState(false);
+  const [busy, pending] = useState(false);
   return (
     <GamePanel>
       <WoodenSign>Camp Master</WoodenSign>
@@ -131,6 +177,8 @@ export function Login({
       <form
         onSubmit={async (e) => {
           e.preventDefault();
+          if (busy) return;
+          pending(true);
           const f = new FormData(e.currentTarget);
           try {
             await authenticate(
@@ -140,6 +188,8 @@ export function Login({
             done();
           } catch (err) {
             error((err as Error).message);
+          } finally {
+            pending(false);
           }
         }}
       >
@@ -165,7 +215,7 @@ export function Login({
             {visible ? <EyeOff /> : <Eye />}
           </button>
         </div>
-        <B type="submit">Sign in</B>
+        <B type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</B>
       </form>
     </GamePanel>
   );

@@ -411,7 +411,8 @@ export interface Summary {
 }
 export type Discussion = { text: string; shared: boolean; revision: number };
 export interface View extends Summary {
-  ending?: import("./ending").Ending;
+  wishesPending?: true;
+  ending?: import("./ending.js").Ending;
   selected?: string[];
   notes?: Record<number, Discussion>;
   prep?: Preparation & {
@@ -453,6 +454,7 @@ export interface View extends Summary {
   canReveal: boolean;
 }
 export interface Command {
+  connection?: string;
   legacyRating?: string;
   shared?: boolean;
   revision?: number;
@@ -473,7 +475,17 @@ export interface Command {
   token?: string;
   id?: string;
 }
+export type Recovery = {
+  roomId: string;
+  code: string;
+  camp: string;
+  name: string;
+  dino: string;
+  stage: number;
+  completed: boolean;
+};
 export type Result = {
+  recovery?: Recovery;
   displayDino?: string;
   own?: Omit<Draft, "token"> & { deleted: boolean };
   view?: View;

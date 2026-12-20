@@ -1,4 +1,4 @@
-import { publicMetrics, visible } from "./publication";
+import { publicMetrics, visible, wishesPending } from "./publication.js";
 import { createHash, randomInt, randomUUID as uuid } from "node:crypto";
 import {
   check,
@@ -13,11 +13,12 @@ import {
   type Summary,
   type View,
   type Values,
-} from "../src/schemas/game";
+} from "../src/schemas/game.js";
 export type Actor = { uid: string; master: boolean };
 export type PrivateMember = Omit<Member, "online"> & {
   started?: number[];
   seen: number;
+  connections?: Record<string, number>;
   reacted: number;
   completed: number[];
   earned?: number[];
@@ -29,7 +30,7 @@ export type Room = Summary & {
   ending?: View["ending"];
   notes?: View["notes"];
   ratings?: Record<string, { metric: string; value: number; source: string }>;
-  prep?: import("../src/schemas/game").Preparation;
+  prep?: import("../src/schemas/game.js").Preparation;
   current?: string;
   history?: { at: number; event: string; item?: RecordItem }[];
   pendingDrafts?: number;
@@ -60,6 +61,7 @@ export type Room = Summary & {
   responses: Record<
     string,
     Omit<Draft, "token"> & {
+      ownership?: string;
       replacedMetrics?: string[];
       recipientNames?: string;
       sourceId?: string;
@@ -81,6 +83,16 @@ export const digest = (token: string) => {
   check(typeof token === "string" && /^[0-9a-f]{64}$/.test(token));
   return createHash("sha256").update(token).digest("hex");
 };
+// Bind the capability to the room and internal member without storing an author ID.
+export function ownership(r: Room, m: PrivateMember, token: string) {
+  digest(token);
+  return createHash("sha256").update(JSON.stringify([r.id, m.id, token])).digest("hex");
+}
+export function checkOwnership(r: Room, m: PrivateMember, token: string) {
+  const row = r.responses[digest(token)];
+  // A capability alone never authorizes an existing answer.
+  check(row?.ownership === ownership(r, m, token));
+}
 export function roomCode(value?: string) {
   const code = clean(value, 4).toUpperCase();
   check(/^[A-Z0-9]{4}$/.test(code), "Kode harus empat huruf atau angka");
@@ -160,6 +172,21 @@ export function canJoin(r: Room) {
     "Camp tidak tersedia",
   );
 }
+// Private, bounded tab leases. Negative timestamps reject delayed heartbeats after exit.
+export function presence(r: Room, m: PrivateMember, c: Command, now: number) {
+  const key = c.connection;
+  check(typeof key === "string" && /^[a-f0-9]{32}$/.test(key));
+  const leases = (m.connections ??= {});
+  for (const [id, stamp] of Object.entries(leases))
+    if (now - Math.abs(stamp) >= (stamp < 0 ? 60000 : 30000)) delete leases[id];
+  if (leases[key] < 0 || (c.op === "ping" && leases[key] > now - 8000)) return false;
+  check(key in leases || Object.keys(leases).length < 64, "Camp sibuk. Coba lagi.");
+  const before = m.seen > 0 && now - m.seen < 30000;
+  leases[key] = c.op === "leave" ? -now : now;
+  m.seen = Math.max(0, ...Object.values(leases));
+  if (before !== (m.seen > 0)) r.version++;
+  return true;
+}
 export function identify(r: Room, actor: Actor, c: Command, now: number) {
   check(!actor.master);
   const old = r.members[actor.uid];
@@ -176,7 +203,8 @@ export function identify(r: Room, actor: Actor, c: Command, now: number) {
     dino: c.dino,
     ready: false,
     reaction: "",
-    seen: now,
+    connections: old?.connections,
+    seen: old?.seen ?? now,
     reacted: 0,
     completed: [],
     skipped: [],
@@ -224,7 +252,7 @@ export function readRoom(r: Room, a: Actor, now: number): View {
       name,
       dino,
       ready: !r.stage && ready,
-      online: now - seen < 30000,
+      online: seen > 0 && now - seen < 30000,
       reaction: !r.stage && now - reacted < 1100 ? reaction : "",
     }),
   );
@@ -244,6 +272,7 @@ export function readRoom(r: Room, a: Actor, now: number): View {
   return {
     ...summary(r),
     ending: r.ending,
+    ...(!owner && wishesPending(r) ? { wishesPending: true as const } : {}),
     notes: owner
       ? r.notes
       : Object.fromEntries(
@@ -313,10 +342,10 @@ export function readRoom(r: Room, a: Actor, now: number): View {
     canReveal: false,
   };
 }
-import { forms } from "../src/schemas/game";
+import { forms } from "../src/schemas/game.js";
 export const tabOf = (e: Entry) => forms.find((f) => f.name === e.kind)!.tab;
 
-export const blank = (): import("../src/schemas/game").Preparation => ({
+export const blank = (): import("../src/schemas/game.js").Preparation => ({
   revision: 0,
   reviews: {},
   items: [],

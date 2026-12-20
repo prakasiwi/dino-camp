@@ -1,0 +1,33 @@
+# 01 Gameplay persistence audit
+
+api/camp.ts authenticates each request. server/service.ts checks room identity and ownership or membership and reloads the aggregate on contention. server/supabase.ts uses the approved server credentials for database calls. The authoritative PostgreSQL row holds configuration, member identity, ready, earned and completed stages, answers with bound hashes and sharing choice, timer and stage, notices, suspended context, publication and ending. No schema or role change. Browser sessions, preferences, journal capability tokens, recoverable drafts and navigation remain local. Zustand handles device/UI state. Neither client storage nor a warm function authorizes a committed save.
+
+The handler waits for a successful conditional commit before returning the response revision. Journal.tsx records pending work before submission, only acknowledges a returned revision and reconciles own records on mount. A timeout may mean the write committed. Retry the same draft and token. The server checks ownership before matching revision, content and sharing choice. The local lost-reply test replaces the handler storage wrapper over the same map. Actual process replacement against hosted storage remains to verify. Explicit rehearsal stays isolated.
+
+## 02 Realtime architecture and subscription lifecycle
+
+The camp_notify trigger publishes camp_ticks updates for public version changes and lobby reaction invalidations. Existing RLS controls delivery. Only room_id and version should appear. The browser subscribes by room, then refetches an authorized projection. Ticks cannot set stage or carry response data. Do not discard equal-version reaction ticks. Eighty millisecond coalescing plus one in-flight read and a trailing refresh limit bursts. The 4.5 second connected poll remains a fallback, especially for missed ticks, private review and expiring presence. Effect teardown clears sockets, pending ticks, polls and listeners. Stage changes recreate the scoped effect. Delayed old socket callbacks are ignored.
+
+Previously only transport closure retried. Channel errors and unanswered 24 second heartbeats now close and reconnect after 3.5 seconds. Changed tokens are forwarded on the next beat. A read on open and foreground/network recovery reconciles state. A newer snapshot could previously be discarded by request start order. The UI now admits higher public versions even from earlier requests and compares version, preparation revision and time for the same room. Navigation scope prevents responses after departure. The private database revision remains unexposed.
+
+## 03 Presence and heartbeat
+
+A single last-seen value could only expire. An explicit disconnect using that value alone would incorrectly disconnect siblings. The browser now creates a random connection per page/visit. Join, continuation and authenticated ping attach leases to the caller’s own private member. Leave requires room ID, membership and tab key. No participant ID is accepted. Latest live timestamp drives online status. Offline/online edges increment public version, normal beats do not. Explicit leave sends a bounded keepalive request and navigates immediately. After commit the last tab goes offline. Delivery to the facilitator still needs a tick or poll. pagehide is best effort and persisted pageshow reopens a lease. A failed exit, crashed page or throttled tab can remain online for up to 30 seconds after its last acknowledged heartbeat plus refresh latency.
+
+Active participants ping every 12 seconds. Beats under eight seconds apart skip the room commit. Pruning on use keeps up to 64 records per member, including 60 second negative exit timestamps to ignore delayed pings. Old JSON without connections reads its seen field. Legacy clients without a key still use timeout behavior. Closed historical rooms have no recurring heartbeat. Neither membership nor credentials, browser journal, ready or completion are cleared. Projections whitelist public fields.
+
+## 04 Concurrency and idempotency
+
+Preserve the distinction between the private DB revision, public gameplay version and response or note revision. Each conditional update matches room UUID and loaded revision. No matching row means retry with fresh authorization, bounded to 12 attempts with 10–90 ms jitter including presence conflicts. The client must refetch after a rejected stale facilitator version. Concurrent independent publication edits are not blindly merged. Retry the rejected choice on the latest version. Same UID reuses membership. Completion and earned lists are unique. Duplicate reopen matches original version and target. End uses the existing ending event. Repeated submissions can incur another DB revision without another answer. There is no global exactly-once guarantee for arbitrary new commands or room creation.
+
+## 05 Timer synchronization
+
+Server timestamps govern until, paused and remaining. Pause freezes remaining. Resume recomputes until. Extend applies minutes to remaining or to the later of now and until. Read-time correction estimates half the HTTP round trip capped at one second after token acquisition. The browser uses the resulting server offset and redraws twice per second. No per-second DB write or automatic advance. Asymmetric latency and background throttling can still affect display. Zero server deadline spread does not measure visual skew.
+
+## 06 Stage transition and reopen reliability
+
+Committed stage plus travelFrom drive useJourney. Snapshot recovery skips historical travel. Live travel preserves map timing and the river bridge. Old animation callbacks are stage scoped. Presentation does not commit stage changes. Reopen stores one suspended context, freezes the original timer and restores it via Next. The original stage’s member progress stays in the aggregate. Reopened edits recheck the active stage on every retry. Publication invalidation and ending settlement remain unchanged. Cold functions can settle on the next authorized request using the stored deadline. No dependence on a durable local process for recovery.
+
+## 07 Network recovery
+
+Auth, role and browser command requests have 15 second bounds, provider fetches 10 seconds per request. These are not end-to-end guarantees. Existing status and retry controls show connectivity failures. Online events restore heartbeat and read state. A transient provider error must not sign the guest out. The existing refresh lock protects rotating tokens. Definitively rejected sessions still require recovery. Pending data should be inspected before retry. No automatic retry of arbitrary writes and no silent rehearsal fallback.

@@ -1,16 +1,17 @@
 import { setTimeout as schedule } from "node:timers";
-import { check, type Command, type Result } from "../src/schemas/game";
+import { check, type Command, type Result } from "../src/schemas/game.js";
 import {
   canJoin,
+  presence,
   createRoom,
   roomCode,
   summary,
   settle,
   type Actor,
   type Room,
-} from "./room";
-import { execute } from "./camp";
-import { scopedReport } from "./report";
+} from "./room.js";
+import { execute } from "./camp.js";
+import { scopedReport } from "./report.js";
 export type Row = { body: Room; revision: number };
 export interface Store {
   load(code: string): Promise<Row | undefined>;
@@ -38,7 +39,8 @@ export async function dispatch(
   c: Command,
 ): Promise<Result> {
   check(a.uid && c && typeof c.op === "string");
-  const join = ["join", "check"].includes(c.op);
+  const join = ["join", "check", "continueCamp"].includes(c.op);
+  if (join) check(!a.master && c.id === undefined);
   check(
     await db.limit(
       a.uid + (join ? ":join" : c.op === "react" ? ":reaction" : ":api"),
@@ -68,23 +70,52 @@ export async function dispatch(
   }
   const code = roomCode(c.code);
   for (let i = 0; i < 12; i++) {
+    if (i) await new Promise(resolve => setTimeout(resolve, 10 + Math.random() * 80));
     const row = await db.load(code);
     check(row, "Camp tidak tersedia");
     const { body: r, revision } = row;
     check(!c.roomId || c.roomId === r.id, "Camp tidak tersedia");
+    // Do not let a guessed code drive even a deadline settlement.
+    const member = r.members[a.uid];
+    if (c.op === "continueCamp") check(member && c.roomId === r.id, "Akses Camp ditutup");
+    check(a.master ? r.ownerId === a.uid : join || Object.hasOwn(r.members, a.uid),
+      "Camp tidak tersedia");
     const now = Date.now();
     if (settle(r, now)) {
       await db.commit(r, revision, false);
       continue;
     }
     if (c.op === "check") {
-      check(!a.master);
-      if (!r.members[a.uid]) canJoin(r);
-      else execute(r, a, { op: "read" });
-      return { config: r.config };
+      if (!member) {
+        canJoin(r);
+        return { config: r.config };
+      }
+      execute(r, a, { op: "read" }, now);
+      return {
+        recovery: {
+          roomId: r.id, code: r.code, camp: r.config.name,
+          name: member.name, dino: member.dino, stage: r.stage,
+          completed: r.phase === "ended",
+        },
+      };
+    }
+    if (c.op === "leave" || (c.op === "ping" && c.connection !== undefined)) {
+      check(!a.master && member && c.roomId === r.id && !c.id);
+      execute(r, a, {op:"read"}, now);
+      if (!presence(r,member,c,now) || await db.commit(r,revision,false)) return {};
+      continue;
+    }
+    if (c.op === "continueCamp") {
+      // Revalidate the membership and current room on every revision retry.
+      if (c.connection !== undefined) presence(r,member,c,now);
+      else member.seen = now;
+      const result = execute(r, a, { op: "read" }, now);
+      if (await db.commit(r, revision, false)) return result;
+      continue;
     }
     if (c.op === "export") {
       const scope = c.value ?? "Summary";
+      check(c.refs === undefined || (Array.isArray(c.refs) && c.refs.every(x => typeof x === "string")));
       check(
         a.master &&
           r.ownerId === a.uid &&
@@ -93,7 +124,7 @@ export async function dispatch(
       check(
         scope === "Archive"
           ? c.confirm === true
-          : r.opened.length || r.phase === "ended",
+          : r.opened.length || r.phase === "ended" || (scope === "Journal" && !!r.ending),
       );
       return {
         report: scopedReport(r, scope, c.refs ?? [], c.confirm === true),
@@ -112,10 +143,14 @@ export async function dispatch(
     const existing = c.op === "join" && r.members[a.uid];
     const starting = c.op === "end" && !r.ending;
     const result = execute(r, a, c, now);
+    if (c.op === "join" && c.connection !== undefined) {
+      presence(r,r.members[a.uid],c,now);
+      result.view = execute(r,a,{op:"read"},now).view;
+    }
     if (
       c.op === "read" ||
       c.op === "own" ||
-      existing ||
+      (existing && c.connection === undefined) ||
       (await db.commit(r, revision, false))
     ) {
       if (starting && r.ending) {
@@ -131,9 +166,7 @@ export async function dispatch(
       }
       return result;
     }
-    await new Promise((resolve) =>
-      setTimeout(resolve, 10 + Math.random() * 80),
-    );
+
   }
   throw Error("Camp sibuk. Coba simpan lagi.");
 }

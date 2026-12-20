@@ -6,6 +6,7 @@ import type { PlayProps } from "./Rooms";
 export function Recap({ v }: PlayProps) {
   const completed = v.phase === "ended";
   const published = [...v.opened];
+  const wishes = completed ? v.entries.filter(e => e.kind === "My Wish for 2027") : [];
   const key = "camp-journal:" + v.id + ":" + v.me;
   const [choice, set] = useState(() => {
     try {
@@ -61,15 +62,13 @@ export function Recap({ v }: PlayProps) {
       )}
       {tab !== undefined && tab >= 0 && tab < 6 ? (
         <Results v={v} tab={tab} />
-      ) : (
+      ) : !wishes.length && (
         <p>Belum ada hasil yang ditampilkan.</p>
       )}
-      {completed && v.entries.some((e) => e.kind === "My Wish for 2027") && (
+      {wishes.length > 0 && (
         <section>
           <h2>A Sky Full of Wishes</h2>
-          {v.entries
-            .filter((e) => e.kind === "My Wish for 2027")
-            .map((e) => (
+          {wishes.map((e) => (
               <ResponseCard
                 key={e.id}
                 kind={e.kind}

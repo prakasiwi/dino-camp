@@ -1409,3 +1409,21 @@ dialog button[aria-label="Close"] svg {
 .adventure .topics .hint-wrap:not(:has(.hint)) > .game-btn {
   padding-block: 14px;
 }
+
+.return-camp {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 14px;
+  text-align: left;
+  width: min(100%, 380px);
+  margin: 12px auto;
+  padding: 12px 16px;
+  border: 2px solid #dbaf70;
+  border-radius: 16px;
+  background: #fff8df;
+}
+.return-camp dd {
+  margin: 0;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}

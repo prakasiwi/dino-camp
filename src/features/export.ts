@@ -1,12 +1,28 @@
 import type { Values } from "../schemas/game";
-type Report = Record<string, Values[]>;
+import {normalize, type Report} from "./reportDocument";
 const xml = (s: string) =>
   s
+    .replace(/\r\n?/g, "\n")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 export function workbook(data: Report) {
+  const doc=normalize(data);
+  const sheets=doc.sections.map(section=>{
+    const rows:Values[]=[];
+    if(doc.scope && !section.stage) rows.push({"Report":doc.title,"Scope":doc.scope});
+    for(const g of section.groups) for(const card of g.cards) {
+      rows.push({
+        ...(g.title?{Aktivitas:g.title}:{}),
+        ...(g.bucket?{Cuaca:g.bucket}:{}),
+        ...(card.author?{Nama:card.author}:{}),
+        ...(card.status?{Publikasi:card.status}:{}),
+        ...card.fields,
+      });
+    }
+    return {name:section.title,rows};
+  });
   const row = (cells: string[]) =>
     "<Row>" +
     cells
@@ -15,8 +31,7 @@ export function workbook(data: Report) {
     "</Row>";
   return (
     '<?xml version="1.0" encoding="utf-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
-    Object.entries(data)
-      .map(([label, items]) => {
+    sheets.map(({name:label,rows:items}) => {
         const cols = [...new Set(items.flatMap((x) => Object.keys(x)))];
         return (
           '<Worksheet ss:Name="' +
@@ -33,64 +48,45 @@ export function workbook(data: Report) {
     "</Workbook>"
   );
 }
-export function markdown(data: Report) {
-  return (
-    "# Dino Camp\n" +
-    Object.entries(data)
-      .map(
-        ([title, rows]) =>
-          "\n## " +
-          title +
-          "\n\n" +
-          rows
-            .map((r) =>
-              Object.entries(r)
-                .map(
-                  ([key, value]) =>
-                    "- **" +
-                    key +
-                    "** · " +
-                    xml(value)
-                      .replace(/([\\*_[\]!#`])/g, "\\$1")
-                      .replaceAll("\n", "\n  "),
-                )
-                .join("\n"),
-            )
-            .join("\n\n"),
-      )
-      .join("\n")
-  );
+// Escape markup only at the Markdown boundary. Literal ampersands stay readable.
+function md(value:string) {
+  return value.replace(/\r\n?/g,"\n")
+    .replace(/&(?=#?\w+;)/g,"&amp;")
+    .replaceAll("<","&lt;").replaceAll(">","&gt;")
+    .replace(/([\\*_[\]!#`~|])/g,"\\$1")
+    .replace(/^([ \t]*)(\d+)([.)])(?=\s)/gm,"$1$2\\$3")
+    .replace(/^([ \t]*)([-+])(?=\s|-)/gm,"$1\\$2")
+    .replace(/^(\s*)=(?==)/gm,"$1\\=")
+    .replaceAll("\n","\\\n");
 }
-export function download(format: string, data: Report) {
-  if (!Object.keys(data).length) {
-    alert("Belum ada data yang dibuka untuk bagian ini.");
-    return;
+export function markdown(data: Report) {
+  const doc=normalize(data);
+  const lines=["# "+md(doc.title)];
+  if(doc.scope) lines.push("**"+doc.scope+"**");
+  for(const section of doc.sections){
+    lines.push("## "+(section.stage ? section.title : md(section.title)));
+    let previous="";
+    for(const group of section.groups){
+      if(group.title && previous!==group.title) lines.push("### "+md(group.title));
+      previous=group.title;
+      if(group.bucket) lines.push("#### "+md(group.bucket));
+      for(const card of group.cards){
+        if(card.author) lines.push((group.bucket?"##### ":"#### ")+md(card.author));
+        if(card.status) lines.push("**Publikasi** · "+card.status);
+        for(const [key,value] of Object.entries(card.fields))
+          lines.push("**"+md(key)+"**\\\n"+md(value));
+      }
+    }
   }
-  if (format === "PDF") {
-    const print = document.createElement("section");
-    print.className = "print-journal";
-    const add = (tag: string, text: string) => {
-      const node = document.createElement(tag);
-      node.textContent = text;
-      print.append(node);
-    };
-    add("h1", "Dino Camp · Campfire Journal");
-    for (const [name, rows] of Object.entries(data)) {
-      add("h2", name);
-      for (const row of rows)
-        add(
-          "p",
-          Object.entries(row)
-            .map(([k, v]) => k + " · " + v)
-            .join("\n"),
-        );
-    }
+  return lines.join("\n\n")+"\n";
+}
+export function download(format:string,data:Report,preview:HTMLElement) {
+  if(format==="PDF"){
+    const print=preview.cloneNode(true) as HTMLElement;
+    print.classList.add("print-journal");
+    print.querySelectorAll("img").forEach(img=>img.remove());
     document.body.append(print);
-    try {
-      window.print();
-    } finally {
-      print.remove();
-    }
+    try {window.print();} finally {print.remove();}
     return;
   }
   const excel = format === "Excel";

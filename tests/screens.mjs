@@ -22,7 +22,7 @@ try {
   const menu = page.getByRole("combobox", { name: "Review screen" });
   await menu.waitFor({ timeout: 10000 });
   const names = await menu.locator("option").allTextContents();
-  assert.equal(names.length, 55);
+  assert.equal(names.length, 58);
   for (const [width, height] of [
     [1440, 900],
     [390, 844],

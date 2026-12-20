@@ -124,6 +124,9 @@ export function Results({
       (m) => Number(m.tab) === tab,
     ),
     note = v.notes?.[tab + 1];
+  const reserved = !v.owner && tab === 5 && v.wishesPending;
+  const completedWishes = !v.owner && tab === 5 && v.phase === "ended" &&
+    v.entries.some(e => e.kind === "My Wish for 2027");
   const wishesOnly = !v.owner && !v.opened.includes(tab);
   return (
     <section className="results" key={tab}>
@@ -158,7 +161,7 @@ export function Results({
             <b>{label(m.label) || m.label}</b> {m.average}/5 ({m.n})
           </p>
         ))}
-      {!categories.length && !metrics.length && (
+      {!categories.length && !metrics.length && !reserved && !completedWishes && (
         <p>Belum ada hasil yang ditampilkan.</p>
       )}
       {categories.map(([name, items]) => (
@@ -181,6 +184,18 @@ export function Results({
           ))}
         </details>
       ))}
+      {reserved && (
+        <article className="response-card">
+          <div className="response-heading">
+            <Art id="props-star" />
+            <div>
+              <h3>My Wish for 2027</h3>
+              <p>Harapan kita menanti di penghujung petualangan.</p>
+              <strong>Akan dibuka saat End Adventure.</strong>
+            </div>
+          </div>
+        </article>
+      )}
       {!v.owner && note?.shared && note.text && (
         <article>
           <h3>Hasil Diskusi Bersama</h3>

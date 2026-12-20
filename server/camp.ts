@@ -1,8 +1,8 @@
-import { publishSelections, selectResponses } from "./publication";
-import { duration } from "../src/schemas/ending";
-import { settle } from "./room";
-import { improvementSource } from "../src/schemas/journal";
-import { approved, prepare, publish, privateOps } from "./prepare";
+import { publishSelections, selectResponses } from "./publication.js";
+import { duration } from "../src/schemas/ending.js";
+import { settle } from "./room.js";
+import { improvementSource } from "../src/schemas/journal.js";
+import { approved, prepare, publish, privateOps } from "./prepare.js";
 import { randomUUID } from "node:crypto";
 import {
   forms,
@@ -10,17 +10,18 @@ import {
   clean,
   type Command,
   type Result,
-} from "../src/schemas/game";
+} from "../src/schemas/game.js";
 import {
   identify,
   locked,
   readRoom,
   tabOf,
   digest,
+  checkOwnership,
   type Actor,
   type Room,
-} from "./room";
-import { snapshot, writeEntry } from "./journal";
+} from "./room.js";
+import { snapshot, writeEntry } from "./journal.js";
 const minutes = [5, 3, 7, 5, 5, 5, 5, 25];
 function travel(r: Room, stage: number, now: number) {
   check(
@@ -288,8 +289,8 @@ export function execute(
     identify(r, a, c, now);
     r.version++;
   }
-  readRoom(r, a, now);
-  if (c.op === "read" || c.op === "join") return { view: readRoom(r, a, now) };
+  const initial = readRoom(r, a, now);
+  if (c.op === "read" || c.op === "join") return { view: initial };
   if (a.master && c.op === "end" && r.ending)
     return { view: readRoom(r, a, now) };
   check(r.phase !== "ending" || c.op === "ping");
@@ -354,6 +355,7 @@ export function execute(
     check(!r.archived && r.phase !== "ended");
     if (c.op === "own") {
       check(c.token && !locked(r));
+      checkOwnership(r, m, c.token);
       const saved = r.responses[digest(c.token)];
       check(saved);
       const { kind, data, revision, deleted, shared } = saved;
@@ -439,6 +441,7 @@ export function execute(
         } else check(c.value === undefined);
         if (r.stage <= 6) {
           check(c.token, "Lengkapi isian satu aktivitas dahulu");
+          checkOwnership(r, m, c.token);
           const entry = r.responses[digest(c.token)];
           check(
             entry &&

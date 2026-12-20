@@ -171,7 +171,7 @@ export function Retro({ v, run }: PlayProps) {
             )}
             {v.reopened?.includes(stage) && <p>Editing reopened</p>}
             {tab === 5 && (
-              <p>Harapan yang dipilih hanya tampil saat penutupan.</p>
+              <p>Harapan yang dipilih akan ditampilkan pada End Adventure.</p>
             )}
             <Results
               v={v}
@@ -188,7 +188,9 @@ export function Retro({ v, run }: PlayProps) {
                             change(event.target.checked, e.id)
                           }
                         />
-                        Tampilkan kepada peserta
+                        {e.kind === "My Wish for 2027"
+                          ? "Tampilkan saat penutupan"
+                          : "Tampilkan kepada peserta"}
                       </label>
                     )
               }
@@ -198,10 +200,10 @@ export function Retro({ v, run }: PlayProps) {
                   : (name) => (
                       <div className="bulk" role="group" aria-label={name}>
                         <button onClick={() => change(true, undefined, name)}>
-                          Tampilkan semua
+                          {name === "My Wish for 2027" ? "Tampilkan semua saat penutupan" : "Tampilkan semua"}
                         </button>
                         <button onClick={() => change(false, undefined, name)}>
-                          Sembunyikan semua
+                          {name === "My Wish for 2027" ? "Sembunyikan semua saat penutupan" : "Sembunyikan semua"}
                         </button>
                       </div>
                     )

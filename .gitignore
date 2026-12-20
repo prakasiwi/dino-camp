@@ -13,3 +13,12 @@ playwright-report/
 .eslintcache
 *.log
 docs/design/visual-review/phase-01-local/Dino-Camp.html
+
+# Supabase CLI local state
+supabase/.temp/
+supabase/.branches/
+.supabase/
+.pgpass
+
+# Synthetic run IDs and local verification results
+.q2-evidence/

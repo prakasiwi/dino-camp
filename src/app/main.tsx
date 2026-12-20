@@ -15,6 +15,11 @@ async function start() {
   if (!response.ok) throw Error("Manifest unavailable");
   const { assets, library = [] } = await response.json();
   register([...assets, ...library]);
+  if (import.meta.env.DEV && location.pathname === "/report-review") {
+    const { ReportReview } = await import("../review/ReportReview");
+    root.render(<ReportReview />);
+    return;
+  }
   await Promise.all(
     assets.map(async ({ path }: { path: string }) => {
       const image = new Image();

@@ -24,7 +24,7 @@ it("renders all visual review screens without browser storage or backend access"
     removeItem: deny,
   });
   try {
-    expect(new Set(screens.map(slug)).size).toBe(55);
+    expect(new Set(screens.map(slug)).size).toBe(58);
     const html = Object.fromEntries(
       screens.map((name) => {
         const content = renderToStaticMarkup(
@@ -35,6 +35,9 @@ it("renders all visual review screens without browser storage or backend access"
         return [name, content];
       }),
     );
+    expect(html["Welcome Back"]).toContain("Continue Adventure");
+    expect(html["Reserved Wishes"]).toContain("Akan dibuka saat End Adventure.");
+    expect(html["Mixed River"]).toContain("Pair testing bersama tim.");
     expect(Object.values(html).join("")).not.toMatch(
       /Clear local data|Info Weather of Our Journey/i,
     );

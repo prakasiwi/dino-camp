@@ -15,7 +15,18 @@
     "proof": "node tools/preview.mjs --gif",
     "portable": "npm run build && node tools/portable.mjs",
     "rehearsal": "node tools/rehearsal.mjs",
-    "e2e": "node tests/journey.mjs"
+    "e2e": "node tests/journey.mjs",
+    "seed:camp-master": "node tools/seed-camp-master.mjs seed",
+    "camp-master:list": "node tools/seed-camp-master.mjs list",
+    "camp-master:reset-password": "node tools/seed-camp-master.mjs reset-password",
+    "camp-master:enable": "node tools/seed-camp-master.mjs enable",
+    "camp-master:disable": "node tools/seed-camp-master.mjs disable",
+    "test:multiplayer:local": "vite-node --config vitest.config.ts tools/q3-local.mjs",
+    "test:multiplayer:live": "bash tools/q2-security.sh multiplayer",
+    "test:journal:live": "bash tools/q2-security.sh journal",
+    "test:journal:local": "vitest run tests/unit/q4.test.ts",
+    "journal:fixture": "vite-node --config vitest.config.ts tools/q4-fixture.mjs",
+    "test:security:live": "bash tools/q2-security.sh"
   },
   "dependencies": {
     "@fontsource/fredoka": "^5.2.5",
